@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report Found Item - TraceFound</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#258cf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d141c]">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7edf4] bg-white px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">location_searching</span>
+</div>
+<h2 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em]">TraceFound</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-[#0d141c] text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-[#0d141c] text-sm font-medium hover:text-primary transition-colors" href="#">Lost items</a>
+<a class="text-[#0d141c] text-sm font-medium hover:text-primary transition-colors" href="#">Found items</a>
+<a class="text-[#0d141c] text-sm font-medium hover:text-primary transition-colors" href="#">Messages</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-[#e7edf4] text-[#0d141c] hover:bg-[#d1dce8] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-[#e7edf4] text-[#0d141c] hover:bg-[#d1dce8] transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-10 px-4">
+<div class="flex flex-col max-w-[960px] w-full gap-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between gap-3 px-4">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-[#0d141c] text-4xl font-black leading-tight tracking-[-0.033em]">Report Found Item</p>
+<p class="text-[#49739c] text-base font-normal leading-normal">Our recovery engine will help match this item with its rightful owner instantly.</p>
+</div>
+</div>
+<!-- Section: Item Description -->
+<div class="bg-white rounded-xl border border-[#e7edf4] overflow-hidden shadow-sm">
+<h2 class="text-[#0d141c] text-[22px] font-bold leading-tight tracking-[-0.015em] px-6 pb-3 pt-6">Item Description</h2>
+<div class="p-6 pt-0 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col flex-1">
+<p class="text-[#0d141c] text-sm font-semibold leading-normal pb-2">Item Name</p>
+<input class="form-input flex w-full rounded-xl text-[#0d141c] focus:outline-0 focus:ring-2 focus:ring-primary border border-[#cedbe8] bg-white h-14 placeholder:text-[#49739c] p-[15px] text-base" placeholder="e.g. Silver MacBook Pro 14" value=""/>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-[#0d141c] text-sm font-semibold leading-normal pb-2">Category</p>
+<select class="form-select flex w-full rounded-xl text-[#0d141c] focus:outline-0 focus:ring-2 focus:ring-primary border border-[#cedbe8] bg-white h-14 p-[15px] text-base">
+<option>Electronics</option>
+<option>Personal Accessories</option>
+<option>Documents / IDs</option>
+<option>Pets</option>
+<option>Other</option>
+</select>
+</label>
+</div>
+<label class="flex flex-col w-full">
+<p class="text-[#0d141c] text-sm font-semibold leading-normal pb-2">Detailed Description</p>
+<textarea class="form-textarea flex w-full rounded-xl text-[#0d141c] focus:outline-0 focus:ring-2 focus:ring-primary border border-[#cedbe8] bg-white min-h-[120px] placeholder:text-[#49739c] p-[15px] text-base" placeholder="Mention distinctive marks, serial numbers, or unique stickers..."></textarea>
+</label>
+</div>
+</div>
+<!-- Section: Found Location -->
+<div class="bg-white rounded-xl border border-[#e7edf4] overflow-hidden shadow-sm">
+<h2 class="text-[#0d141c] text-[22px] font-bold leading-tight tracking-[-0.015em] px-6 pb-3 pt-6">Found Location</h2>
+<div class="p-6 pt-0 space-y-4">
+<div class="relative w-full h-[300px] rounded-xl overflow-hidden bg-slate-200">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A clean minimalist map showing downtown area" data-location="San Francisco, CA" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUbs2S5cGpz4H7zeZQVxxbMfx2fzGfzuSxXNpgX-NGEhGq9zACTUcLcLctMuh1coSs8MqMBqtZ8y-6Vk1vHxC-gnG4Mj38O8TcUI5Y_clnjSXIf0qaRdshCiq0hNId-hJ4fjrF5tfm08NNB2Gkvy47-xq8QxyRlgX8IJmRKUFeSlElFRuTO9bE3lAfKBZvlRKMeJSflE4k2QvK1TlOHAyeqXpMWfDhF-sK0hcOrgEfhAfOhi9ZdXNjIdALL_YFDVID1rCbr8Df5GE');"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-primary text-5xl drop-shadow-lg">location_on</span>
+</div>
+</div>
+<label class="flex flex-col flex-1">
+<p class="text-[#0d141c] text-sm font-semibold leading-normal pb-2">Precise Location Address</p>
+<div class="relative">
+<input class="form-input flex w-full rounded-xl text-[#0d141c] focus:outline-0 focus:ring-2 focus:ring-primary border border-[#cedbe8] bg-white h-14 placeholder:text-[#49739c] pl-12 pr-4 text-base" placeholder="Search for address or landmark..." value="Salesforce Transit Center, San Francisco"/>
+<span class="material-symbols-outlined absolute left-4 top-4 text-[#49739c]">search</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Section: Media & Photos -->
+<div class="bg-white rounded-xl border border-[#e7edf4] overflow-hidden shadow-sm">
+<h2 class="text-[#0d141c] text-[22px] font-bold leading-tight tracking-[-0.015em] px-6 pb-3 pt-6">Media &amp; Photos</h2>
+<div class="p-6 pt-0">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="aspect-square rounded-xl border-2 border-dashed border-[#cedbe8] flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[#f0f5fa] transition-colors group">
+<span class="material-symbols-outlined text-[#49739c] text-3xl group-hover:text-primary">add_a_photo</span>
+<span class="text-xs font-medium text-[#49739c]">Upload Photo</span>
+</div>
+<div class="aspect-square rounded-xl bg-center bg-cover border border-[#e7edf4]" data-alt="Close up photo of the found item" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6o3A9bomKiZnYxYbk6HJMArB-u_aEOugB7Ltx8FcybEDvTuCGBzErkwgkQVc7qLpX4clZZ9lwyUvGoQWQgrPnSvGEDQQI_uHDXn2vaRMnGWHhO1FQUdb0Cz4IyQAkrErQyPCdxvrzgDn9adXVfDl8TD-FdiRoHgqrECf4RhjpHrMtOZsuvwPepaDhCpnWUtNB85l7bnnCHdKLkWWWn5JEWjCOapXgkOjQJJgleIhgR8wML7h2KCW_1xjLxOvIWVEXRmbWonDqUho');"></div>
+<div class="aspect-square rounded-xl bg-center bg-cover border border-[#e7edf4]" data-alt="Side view of the found item" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD79SvJk9gKJwjihBMeAYhFi85v7N_ALvGBuGWcIo3D-xTWyv5dMb3_s062_BJUx_PEwgqQZaTm5p_uyeKJJfxCh3Gy63GuCGEnSD1lEKXi3T3qtogkLDmt9-BuULlovVk82EO4TJ6ofp-TWEkqhC40x-r5tZVpLED9X89unKDlGN-HoM2tUIiAXqykCL4KDUaE33bY0pwHryteykQwbQwnrgWTBf6HVm4vtms9026kOCisKs-LWe9_HJAOQiqzGC0iZf_4gMSFh8M');"></div>
+</div>
+<p class="text-[#49739c] text-xs mt-4 italic">Note: High-quality photos significantly increase the chances of a match.</p>
+</div>
+</div>
+<!-- Section: Anonymity Settings -->
+<div class="bg-white rounded-xl border border-[#e7edf4] overflow-hidden shadow-sm p-6">
+<div class="flex items-start justify-between gap-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<h2 class="text-[#0d141c] text-lg font-bold">Anonymity Settings</h2>
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+</div>
+<p class="text-[#49739c] text-sm leading-relaxed">Protect your privacy. If enabled, your profile details will only be shared with the verified owner once you approve the claim.</p>
+</div>
+<div class="flex items-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-8 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-3 p-3 bg-primary/5 rounded-lg border border-primary/10">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-primary text-xs font-medium">TraceFound uses end-to-end encryption for all communication between finders and owners.</p>
+</div>
+</div>
+<!-- Placeholder for spacing -->
+<div class="h-24"></div>
+</div>
+</main>
+<!-- Sticky Footer -->
+<footer class="fixed bottom-0 left-0 right-0 border-t border-solid border-[#e7edf4] bg-white p-4 z-50 shadow-lg">
+<div class="max-w-[960px] mx-auto flex items-center justify-between gap-4">
+<button class="flex items-center justify-center rounded-xl h-12 px-6 bg-[#e7edf4] text-[#0d141c] text-base font-bold hover:bg-[#d1dce8] transition-colors">
+                    Back
+                </button>
+<button class="flex-1 max-w-[400px] flex items-center justify-center rounded-xl h-12 px-6 bg-[#0d141c] text-white text-base font-bold hover:bg-[#1a2530] transition-colors shadow-md">
+                    Submit Found Item
+                </button>
+</div>
+</footer>
+</div>
+</body></html>

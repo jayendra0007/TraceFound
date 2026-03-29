@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9fafb;
+        }
+        .header {
+            background: #4F46E5;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 0 0 8px 8px;
+        }
+        .content h2 {
+            color: #4F46E5;
+            font-size: 20px;
+            margin-top: 0;
+        }
+        .welcome-text {
+            font-size: 16px;
+            margin: 20px 0;
+            color: #555;
+        }
+        .button {
+            display: inline-block;
+            background: #4F46E5;
+            color: white;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 20px 0;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #4338CA;
+        }
+        .features {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .features h3 {
+            color: #4F46E5;
+            margin-top: 0;
+            font-size: 16px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4F46E5;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-top: 30px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+        }
+        .support-text {
+            color: #888;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Welcome to TraceFound!</h1>
+        </div>
+        
+        <div class="content">
+            <h2>Hi {{name}},</h2>
+            
+            <div class="welcome-text">
+                <p>Thank you for signing up for <strong>TraceFound</strong>! We're thrilled to have you on board. 
+                You've joined a community dedicated to helping people find and report lost and found items.</p>
+            </div>
+
+            <center>
+                <a href="https://tracefound.com/dashboard" class="button">Get Started</a>
+            </center>
+
+            <div class="features">
+                <h3>What you can do now:</h3>
+                <ul class="feature-list">
+                    <li>Report lost items and reach out to the community</li>
+                    <li>Browse and claim found items near you</li>
+                    <li>Track all your lost & found claims in one place</li>
+                    <li>Connect with other users in your area</li>
+                    <li>Upload photos and descriptions for items</li>
+                </ul>
+            </div>
+
+            <div class="welcome-text">
+                <p><strong>Next Steps:</strong></p>
+                <ol>
+                    <li>Complete your profile with a profile picture</li>
+                    <li>Report your first lost or found item</li>
+                    <li>Browse items in your area</li>
+                    <li>Join our community of helpful people!</li>
+                </ol>
+            </div>
+
+            <div class="support-text">
+                <p>Have questions or need help? Visit our <a href="https://tracefound.com/help" style="color: #4F46E5; text-decoration: none;">Help Center</a> 
+                or <a href="mailto:support@tracefound.com" style="color: #4F46E5; text-decoration: none;">contact support</a>.</p>
+            </div>
+
+            <div class="footer">
+                <p>If you didn't sign up for TraceFound, you can safely ignore this email.</p>
+                <p style="margin-top: 10px;">© 2026 TraceFound. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

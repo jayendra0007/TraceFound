@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html class="light dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f46e5", // Indigo accent for light mode
+                        "navy-custom": "#111418",
+                        "background-light": "#f8fafc", // Soft off-white
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-display;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col transition-colors duration-300">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200/60 dark:border-slate-800 px-6 md:px-10 py-4 bg-white/80 dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-3 text-navy-custom dark:text-white">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">view_object_track</span>
+</div>
+<h2 class="text-navy-custom dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">TraceFound</h2>
+</div>
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-navy-custom dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+</header>
+<main class="flex-1 flex items-center justify-center px-6 py-12">
+<div class="w-full max-w-[480px]">
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl shadow-slate-200/60 dark:shadow-none border border-slate-100 dark:border-slate-800 overflow-hidden">
+<div class="p-8 md:p-10 flex flex-col gap-6">
+<div class="text-center md:text-left">
+<h2 class="text-navy-custom dark:text-white text-[28px] font-bold leading-tight tracking-[-0.015em]">Enterprise Login</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-2 text-base">Welcome back to TraceFound. Please enter your details.</p>
+</div>
+<form class="flex flex-col gap-4">
+<div class="flex flex-col w-full">
+<label class="pb-2">
+<span class="text-navy-custom dark:text-slate-200 text-sm font-semibold leading-normal">Email Address</span>
+</label>
+<input class="form-input flex w-full rounded-xl text-navy-custom dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/20 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-14 placeholder:text-slate-400 p-[15px] text-base transition-all" placeholder="name@company.com" type="email"/>
+</div>
+<div class="flex flex-col w-full">
+<label class="pb-2">
+<span class="text-navy-custom dark:text-slate-200 text-sm font-semibold leading-normal">Password</span>
+</label>
+<div class="relative flex w-full items-stretch">
+<input class="form-input flex w-full rounded-xl text-navy-custom dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/20 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-14 placeholder:text-slate-400 p-[15px] text-base transition-all" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-custom dark:hover:text-white transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex justify-end">
+<a class="text-primary text-sm font-semibold hover:underline decoration-2 underline-offset-4" href="#">Forgot Password?</a>
+</div>
+<button class="mt-4 flex w-full cursor-pointer items-center justify-center rounded-xl h-14 bg-navy-custom dark:bg-primary text-white text-base font-bold leading-normal tracking-wide hover:bg-slate-800 dark:hover:bg-indigo-700 transition-all" type="submit">
+                            Login to Dashboard
+                        </button>
+</form>
+<div class="relative py-4">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-200 dark:border-slate-800"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-white dark:bg-slate-900 px-3 text-slate-400 font-medium">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 h-12 bg-white dark:bg-slate-800 text-navy-custom dark:text-white font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<img alt="Google" class="size-5" data-alt="Google colorful logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLx4iXMwjQLL6XsmivoPobgUBV3B8atLQMnEiOrDnZ2BLjJ_s3t_U3Bk2xMzoEHdGgdTeNwdRgvy84wuSSxgM1G6WUwrwcNqN3isXXq0p3UF5_5sYg9kOuxzZn4tyGy--KUigpY-FEQ2T3kCzbPgsYJGf3CdywbTYH1WXhU0q5T-nv_jERG-dhbS0zZFqEJYtBqnyEoyWsGmwKs3BbvVeXqkqlpfwQeTLj7H9IROBtDg_0_FcnKAl6CMGrlUkce71xQIOWIShEsg4"/>
+                            Google
+                        </button>
+<button class="flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 h-12 bg-white dark:bg-slate-800 text-navy-custom dark:text-white font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">key</span>
+                            SSO
+                        </button>
+</div>
+</div>
+<div class="bg-slate-50/80 dark:bg-slate-800/50 px-8 py-5 border-t border-slate-100 dark:border-slate-800 text-center">
+<p class="text-slate-500 dark:text-slate-400 text-sm">
+                        New to TraceFound? <a class="text-primary font-bold hover:underline" href="#">Contact Sales</a>
+</p>
+</div>
+</div>
+<footer class="mt-8 flex justify-center gap-6 text-slate-400 text-xs font-medium">
+<a class="hover:text-slate-600 dark:hover:text-slate-200 transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-slate-600 dark:hover:text-slate-200 transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-slate-600 dark:hover:text-slate-200 transition-colors" href="#">Security</a>
+</footer>
+</div>
+</main>
+</body></html>

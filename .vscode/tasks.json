@@ -1,0 +1,37 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run TraceFound",
+			"type": "shell",
+			"command": "c:/Users/j9376/Desktop/TraceFound Project/.venv/Scripts/python.exe",
+			"args": [
+				"-c",
+				"from app import create_app; create_app().run(host='127.0.0.1', port=5000, debug=False, use_reloader=False)"
+			],
+			"isBackground": true,
+			"group": "test"
+		},
+		{
+			"label": "Run TraceFound (Rate Limit Test)",
+			"type": "shell",
+			"command": ".venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"backend.app"
+			],
+			"isBackground": true,
+			"group": "test"
+		},
+		{
+			"label": "Run TraceFound App",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"app.py"
+			],
+			"isBackground": true,
+			"group": "test"
+		}
+	]
+}

@@ -1,0 +1,43 @@
+2026-03-18 13:38:20,211 - security - WARNING - handle_csrf_error:2649 - CSRF violation attempt from 127.0.0.1 on http://127.0.0.1:5000/login
+2026-03-18 13:43:33,889 - security - WARNING - handle_csrf_error:2649 - CSRF violation attempt from 127.0.0.1 on http://127.0.0.1:5000/forgot-password
+2026-03-18 13:43:46,814 - security - WARNING - handle_csrf_error:2649 - CSRF violation attempt from 127.0.0.1 on http://127.0.0.1:5000/forgot-password
+2026-03-18 20:57:58,987 - security - WARNING - ratelimit_handler:3161 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-18 20:58:41,034 - security - WARNING - ratelimit_handler:3161 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-18 21:23:17,895 - security - WARNING - handle_csrf_error:3136 - CSRF violation attempt from 127.0.0.1 on http://localhost:5000/register
+2026-03-18 21:23:17,895 - security - WARNING - handle_csrf_error:3136 - CSRF violation attempt from 127.0.0.1 on http://localhost:5000/register
+2026-03-18 21:26:14,485 - security - WARNING - handle_csrf_error:3136 - CSRF violation attempt from 127.0.0.1 on http://localhost:5000/register
+2026-03-18 21:26:14,485 - security - WARNING - handle_csrf_error:3136 - CSRF violation attempt from 127.0.0.1 on http://localhost:5000/register
+2026-03-18 21:27:32,726 - security - WARNING - handle_csrf_error:3136 - CSRF violation attempt from 127.0.0.1 on http://localhost:5000/register
+2026-03-18 21:27:32,726 - security - WARNING - handle_csrf_error:3136 - CSRF violation attempt from 127.0.0.1 on http://localhost:5000/register
+2026-03-22 15:49:39,929 - security - WARNING - ratelimit_handler:3161 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-22 15:54:02,613 - security - WARNING - ratelimit_handler:3161 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 12:24:37,920 - security - WARNING - ratelimit_handler:3358 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 12:24:42,067 - security - WARNING - ratelimit_handler:3358 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 12:24:44,293 - security - WARNING - ratelimit_handler:3358 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 12:24:46,931 - security - WARNING - ratelimit_handler:3358 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 13:45:51,115 - security - WARNING - admin_login:1274 - Non-admin user attempted admin login: user123@gmail.com
+2026-03-23 20:01:29,327 - security - WARNING - handle_csrf_error:3390 - CSRF violation attempt from 127.0.0.1 on http://127.0.0.1:5000/login
+2026-03-23 20:02:26,428 - security - WARNING - ratelimit_handler:3415 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 20:02:27,832 - security - WARNING - ratelimit_handler:3415 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 21:04:28,942 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:04:30,573 - security - WARNING - handle_csrf_error:3389 - CSRF violation attempt from 127.0.0.1 on http://127.0.0.1:5000/login
+2026-03-23 21:04:44,013 - security - WARNING - handle_csrf_error:3389 - CSRF violation attempt from 127.0.0.1 on http://127.0.0.1:5000/login
+2026-03-23 21:04:46,116 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:04:48,192 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:04:55,992 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:04:56,483 - security - WARNING - ratelimit_handler:3414 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 21:05:01,930 - security - WARNING - ratelimit_handler:3414 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 21:05:02,945 - security - WARNING - ratelimit_handler:3414 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 21:05:07,638 - security - WARNING - ratelimit_handler:3414 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 21:05:11,249 - security - WARNING - ratelimit_handler:3414 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 21:05:34,896 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:05:36,358 - security - WARNING - handle_csrf_error:3389 - CSRF violation attempt from 127.0.0.1 on http://127.0.0.1:5000/login
+2026-03-23 21:05:53,465 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:05:54,488 - security - WARNING - handle_csrf_error:3389 - CSRF violation attempt from 127.0.0.1 on http://127.0.0.1:5000/login
+2026-03-23 21:05:57,152 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:12:59,281 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:13:02,746 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:13:03,836 - security - ERROR - internal_server_error:3423 - Internal server error on /login: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-03-23 21:13:09,073 - security - WARNING - ratelimit_handler:3414 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 21:13:11,294 - security - WARNING - ratelimit_handler:3414 - Rate limit exceeded for 127.0.0.1 on /login
+2026-03-23 21:13:13,317 - security - WARNING - ratelimit_handler:3414 - Rate limit exceeded for 127.0.0.1 on /login

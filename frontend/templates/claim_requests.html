@@ -1,0 +1,240 @@
+{% extends "admin_base.html" %}
+{% block content %}
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-2">
+<a class="text-slate-500 dark:text-[#90a4cb] text-sm font-medium hover:text-primary" href="/admin/dashboard">Home</a>
+<span class="text-slate-400 dark:text-[#90a4cb] text-sm font-medium">/</span>
+<a class="text-slate-500 dark:text-[#90a4cb] text-sm font-medium hover:text-primary" href="/admin/claims">Claims</a>
+<span class="text-slate-400 dark:text-[#90a4cb] text-sm font-medium">/</span>
+<span class="text-slate-900 dark:text-white text-sm font-medium">Verification</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 mb-8">
+<div class="flex flex-col gap-1">
+<h1 class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Claim Verification: #CL-88291</h1>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">Pending Review</span>
+<p class="text-slate-500 dark:text-[#90a4cb] text-base font-normal">Assigned to: Jayendra K Chauhan • Submitted 2 hours ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<a href="/admin/claims" class="flex items-center justify-center rounded-xl h-11 px-5 bg-white dark:bg-[#222f49] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white text-sm font-bold shadow-sm hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined mr-2 text-xl">arrow_back</span>
+<span class="truncate">Back to Claims</span>
+</a>
+<button onclick="alert('Export feature coming soon.')" class="flex items-center justify-center rounded-xl h-11 px-5 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined mr-2 text-xl">file_download</span>
+<span class="truncate">Export Report</span>
+</button>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Content & Documentation -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Documentation Section -->
+<section class="glass-card rounded-2xl border border-slate-200/80 dark:border-[#314368] overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-[#314368] flex justify-between items-center">
+<h3 class="text-slate-900 dark:text-white text-xl font-bold font-display">Documentation &amp; Analysis</h3>
+<button onclick="alert('Add Document feature coming soon.')" class="text-primary text-sm font-bold flex items-center gap-1 cursor-pointer">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                            Add Document
+                        </button>
+</div>
+<div class="p-0 @container">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-[#1c283e]">
+<th class="px-6 py-4 text-slate-500 dark:text-white text-xs font-bold uppercase tracking-wider">Document Name</th>
+<th class="px-6 py-4 text-slate-500 dark:text-white text-xs font-bold uppercase tracking-wider">Type</th>
+<th class="px-6 py-4 text-slate-500 dark:text-white text-xs font-bold uppercase tracking-wider">Upload Date</th>
+<th class="px-6 py-4 text-slate-500 dark:text-white text-xs font-bold uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-slate-500 dark:text-[#90a4cb] text-xs font-bold uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-[#314368]">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-5 text-slate-900 dark:text-white text-sm font-medium">Incident Report</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222f49] text-slate-600 dark:text-white text-xs font-bold">PDF</span>
+</td>
+<td class="px-6 py-5 text-slate-500 dark:text-[#90a4cb] text-sm">2023-10-24</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400 text-xs font-bold">Verified</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button onclick="alert('View document feature coming soon.')" class="text-primary font-bold text-sm hover:underline cursor-pointer">View</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-5 text-slate-900 dark:text-white text-sm font-medium">Vehicle Photo Front</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222f49] text-slate-600 dark:text-white text-xs font-bold">JPG</span>
+</td>
+<td class="px-6 py-5 text-slate-500 dark:text-[#90a4cb] text-sm">2023-10-24</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-400 text-xs font-bold">Flagged</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button onclick="alert('Review document feature coming soon.')" class="text-primary font-bold text-sm hover:underline cursor-pointer">Review</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-5 text-slate-900 dark:text-white text-sm font-medium">Repair Estimate</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222f49] text-slate-600 dark:text-white text-xs font-bold">XLSX</span>
+</td>
+<td class="px-6 py-5 text-slate-500 dark:text-[#90a4cb] text-sm">2023-10-25</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400 text-xs font-bold">Pending</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button onclick="alert('Download document feature coming soon.')" class="text-primary font-bold text-sm hover:underline cursor-pointer">Download</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Claim Details / Narrative -->
+<section class="glass-card rounded-2xl border border-slate-200/80 dark:border-[#314368] p-6">
+<h3 class="text-slate-900 dark:text-white text-xl font-bold mb-6 font-display">Incident Narrative</h3>
+<div class="space-y-4">
+<div class="p-4 bg-slate-50 dark:bg-[#1c283e] rounded-lg border border-slate-100 dark:border-slate-700">
+<p class="text-slate-700 dark:text-slate-300 text-base leading-relaxed">
+                                Claimant reports that on Oct 23, 2023, while traveling North on 5th Ave, a secondary vehicle failed to yield at the intersection of Oak St. The collision occurred at low speed impacting the front right quarter panel of the claimant's vehicle. Weather conditions were rainy with limited visibility.
+                            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 dark:text-[#90a4cb] text-xs font-bold uppercase tracking-wider">Estimated Damage</span>
+<span class="text-slate-900 dark:text-white text-lg font-bold">$4,250.00</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 dark:text-[#90a4cb] text-xs font-bold uppercase tracking-wider">Policy Coverage</span>
+<span class="text-slate-900 dark:text-white text-lg font-bold">Comprehensive Plus</span>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Risk Assessment -->
+<section class="glass-card rounded-2xl border border-slate-200/80 dark:border-[#314368] p-6">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h3 class="text-slate-900 dark:text-white text-xl font-bold font-display">AI Fraud Analysis</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 rounded-xl bg-green-50 dark:bg-green-500/10 border border-green-100 dark:border-green-500/20 text-center">
+<p class="text-green-600 dark:text-green-400 text-3xl font-black mb-1">12%</p>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs font-bold uppercase">Risk Score</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-[#1c283e] border border-slate-100 dark:border-slate-700">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+<p class="text-slate-900 dark:text-white text-sm font-bold">Location Match</p>
+</div>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs">GPS data from photo metadata matches incident report location exactly.</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-[#1c283e] border border-slate-100 dark:border-slate-700">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-amber-500 text-sm">warning</span>
+<p class="text-slate-900 dark:text-white text-sm font-bold">Metadata Alert</p>
+</div>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs">One image shows signs of potential date/time manipulation in EXIF.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-8">
+<!-- Timeline Section -->
+<section class="glass-card rounded-2xl border border-slate-200/80 dark:border-[#314368] p-6">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold mb-6 font-display">Activity Timeline</h3>
+<div class="space-y-6 relative before:absolute before:inset-0 before:ml-2.5 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-700">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-5 h-5 rounded-full bg-primary border-4 border-white dark:border-[#182234] z-10"></div>
+<p class="text-slate-900 dark:text-white text-sm font-bold">Verification Started</p>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs">Today at 2:45 PM</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-600 border-4 border-white dark:border-[#182234] z-10"></div>
+<p class="text-slate-900 dark:text-white text-sm font-bold">Documents Received</p>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs">Today at 1:20 PM</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-600 border-4 border-white dark:border-[#182234] z-10"></div>
+<p class="text-slate-900 dark:text-white text-sm font-bold">Claim Created</p>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs">Oct 24 at 11:30 AM</p>
+</div>
+</div>
+</section>
+<!-- Policyholder Summary -->
+<section class="glass-card rounded-2xl border border-slate-200/80 dark:border-[#314368] p-6">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold mb-6 font-display">Policyholder</h3>
+<div class="flex items-center gap-4 mb-6">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Policyholder portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2jIVfoRKHOjFh2UUk4sw0zkY9Fg37rcqxDDHCIKFFtz5Ijk1xOcVnKokH2H_Gy0RLdbxRCE9oouo_7pNy5aKfh92fZdmBJYeohhPsAqka9mIgX5LDMBK2z3MO5XpShMQqYdVDSC1qj6Wy_wUXOst3EUNPnFZgLjvvZPBDPRSTPLf1FjWi22f6Kk8VVBxnabprnuNK23aoMfX7VWEHTIFxnZG75fRuvMV8s3YMvfltceZ9-vs-qHEFaiqbB3eAPHYPdE_NzuBMWoA");'></div>
+<div>
+<p class="text-slate-900 dark:text-white text-base font-bold">Alexandra Roberts</p>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs font-medium">Customer since 2018</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-[#90a4cb] text-sm">Policy ID</span>
+<span class="text-slate-900 dark:text-white text-sm font-bold">POL-99283-X</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-[#90a4cb] text-sm">Status</span>
+<span class="text-green-600 dark:text-green-400 text-sm font-bold">Active</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-[#90a4cb] text-sm">Lifetime Value</span>
+<span class="text-slate-900 dark:text-white text-sm font-bold">$12,450.00</span>
+</div>
+</div>
+<a href="/admin/users" class="w-full mt-6 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors block text-center">
+                        View Full Profile
+                    </a>
+</section>
+<!-- Map Section -->
+<section class="glass-card rounded-2xl border border-slate-200/80 dark:border-[#314368] overflow-hidden">
+<div class="h-48 w-full bg-slate-200 dark:bg-slate-800 relative" data-location="New York City" style="">
+<div class="absolute inset-0 opacity-40 mix-blend-multiply dark:mix-blend-overlay" data-alt="Map of incident location" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDGAa-uDoIr9LggDr4UDwy8NDiwaMQu2aGAgztksRgkwdwf7S_tlUce-Bv4LWOCqFtMyFf5z2p_3dpg3u_xnOgZp5M-epgQqMq34BCCIY2BPX53xOkdUrOcGXta4v6LPBJgZ5x4hZ_0YYf78wII0XK27ahuzSMxEsBMBlYAh5mzKf38w-yeSTrDaoD39bvbIBfH3tBxJvys5AERtSlQuQ1vGSeLH0AZSFnM5lAKxKwL_VhHQIf_2yz_CAjS6uxHW43wrKLGiiE1v6w'); background-size: cover;"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative">
+<span class="material-symbols-outlined text-primary text-4xl">location_on</span>
+<div class="absolute -inset-2 bg-primary/20 rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+<div class="p-4">
+<p class="text-slate-900 dark:text-white text-sm font-bold">5th Ave &amp; Oak St</p>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs">Reported Incident Location</p>
+</div>
+</section>
+</div>
+</div>
+<!-- Sticky Footer Actions -->
+<footer class="sticky bottom-0 w-full bg-white/90 dark:bg-background-dark/90 border-t border-slate-200 dark:border-[#222f49] py-4 px-6 lg:px-40 z-50 backdrop-blur-lg">
+<div class="max-w-[1280px] mx-auto flex items-center justify-between">
+<div class="hidden md:flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-white dark:border-background-dark bg-slate-200" data-alt="Reviewer avatar 1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkPYGSxkL5FIyrEaPbCZZYfaiVneMWjehVbGy_5FRV9EeSiSMQMrJi-aZX0ZUNFF7iGay-Mf3qhFhlMs-Im3X9qL_ydjpWGOnMB1ZWLAiXuPa0h0OW82RwK6cnO9eF1bhrNyBlIPwPyWXR52aOt-opSOkhwkS2LK5KeeWykaa4357g6Bma4ssndIg5M6l_qPlzzNWYLbRM4YqdrzU3rzvarrKBPh_4hb51Ri5xchE5KV0A0dDBlpth_Vdy5dZWKIHsB7RYtgsMEWQ');"></div>
+<div class="size-8 rounded-full border-2 border-white dark:border-background-dark bg-slate-300" data-alt="Reviewer avatar 2" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAKAzepNEI0i0JQxX7V-FGtov1U4tSTJf-r2tYe4w4JRNpE1sWg5KXQ6mP2dHPfKhDNG2v3smocmKe_-e4u7hp5OQ9cQ5u2aj6CDrNsPBu8lkXIYFwQe2zJeW1nVSTyB4WO4ZbHtxrOTsLovuKX7riPA5aAxUGERgEUIFpF9UptXcztlwCJDx79FyOOro_wKUP2ipc-__qzVYPm_bJ9jrUItgZ-w4QN0y24xTFUTw3ZY0meWzNUtmh-z-qY-_kIPe5CDapKmCpO8GY');"></div>
+</div>
+<p class="text-slate-500 dark:text-[#90a4cb] text-xs font-medium italic">3 team members are currently viewing this claim</p>
+</div>
+<div class="flex gap-4 w-full md:w-auto">
+<button onclick="alert('Claim flagged for review.')" class="flex-1 md:flex-none min-w-[120px] px-6 h-12 rounded-xl bg-slate-100 dark:bg-[#222f49] text-slate-700 dark:text-white font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+                    Flag for Review
+                </button>
+<button onclick="alert('Claim rejected.')" class="flex-1 md:flex-none min-w-[120px] px-6 h-12 rounded-xl bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-400 font-bold hover:bg-red-200 dark:hover:bg-red-500/30 transition-colors cursor-pointer">
+                    Reject Claim
+                </button>
+<button onclick="alert('Claim approved.')" class="flex-[2] md:flex-none min-w-[160px] px-8 h-12 rounded-xl bg-primary text-white font-black shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all uppercase tracking-wider cursor-pointer">
+                    Approve Claim
+                </button>
+</div>
+</div>
+</footer>
+{% endblock %}

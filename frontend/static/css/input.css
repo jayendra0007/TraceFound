@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS variables for theming */
+:root {
+  --tf-primary: 10 102 194;
+  --tf-background-light: 245 247 248;
+  --tf-background-dark: 16 25 34;
+  --tf-navy-custom: 17 20 24;
+  --tf-slate-card: 15 23 42;
+  --tf-slate-border: 34 47 73;
+  --tf-text-muted: 203 213 225;
+  --tf-font-display: Inter;
+  --tf-font-body: Inter;
+}

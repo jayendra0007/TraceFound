@@ -1,0 +1,359 @@
+/* ============================================================
+   TRACEFOUND — TIME-OF-DAY ADAPTIVE THEME
+   8 atmospheric palettes tied to real clock time.
+   Included via theme_bootstrap.html on every page.
+   ============================================================ */
+
+/* Smooth transitions when theme changes */
+body, body * {
+  transition:
+    background 0.7s ease,
+    background-color 0.7s ease,
+    border-color 0.5s ease !important;
+}
+/* Fast transitions for interactive elements */
+a, button, input, select, textarea {
+  transition:
+    background 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   THEME VARIABLES  (applied as class on <html>)
+   ────────────────────────────────────────────────────────── */
+
+/* NIGHT  0:00 – 5:00 — Midnight deep navy */
+html.theme-night {
+  --tf-bg:          linear-gradient(160deg, #020817 0%, #0b1120 55%, #071020 100%);
+  --tf-header:      rgba(4, 10, 25, 0.97);
+  --tf-border:      rgba(30, 41, 59, 0.85);
+  --tf-badge-bg:    rgba(59, 130, 246, 0.18);
+  --tf-badge-text:  #93c5fd;
+  --tf-badge-bdr:   rgba(59, 130, 246, 0.32);
+}
+
+/* DAWN  5:00 – 7:00 — Rose & lavender soft light */
+html.theme-dawn {
+  --tf-bg:          linear-gradient(175deg, #fce7f3 0%, #ede9fe 55%, #ddd6fe 100%);
+  --tf-header:      rgba(252, 231, 243, 0.94);
+  --tf-border:      rgba(240, 190, 228, 0.85);
+  --tf-badge-bg:    rgba(236, 72, 153, 0.12);
+  --tf-badge-text:  #be185d;
+  --tf-badge-bdr:   rgba(190, 24, 93, 0.28);
+}
+
+/* SUNRISE  7:00 – 9:00 — Golden amber warmth */
+html.theme-sunrise {
+  --tf-bg:          linear-gradient(175deg, #fff7ed 0%, #fef3c7 45%, #fed7aa 100%);
+  --tf-header:      rgba(255, 248, 235, 0.96);
+  --tf-border:      rgba(252, 211, 77, 0.75);
+  --tf-badge-bg:    rgba(245, 158, 11, 0.14);
+  --tf-badge-text:  #b45309;
+  --tf-badge-bdr:   rgba(217, 119, 6, 0.32);
+}
+
+/* MORNING  9:00 – 12:00 — Crisp sky blue */
+html.theme-morning {
+  --tf-bg:          linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 55%, #dbeafe 100%);
+  --tf-header:      rgba(240, 249, 255, 0.96);
+  --tf-border:      rgba(147, 210, 248, 0.8);
+  --tf-badge-bg:    rgba(2, 132, 199, 0.12);
+  --tf-badge-text:  #0369a1;
+  --tf-badge-bdr:   rgba(2, 132, 199, 0.3);
+}
+
+/* NOON  12:00 – 14:00 — Peak sun, vivid azure sky overhead */
+html.theme-noon {
+  --tf-bg:          linear-gradient(165deg, #dbeafe 0%, #93c5fd 50%, #60a5fa 100%);
+  --tf-header:      rgba(219, 234, 254, 0.97);
+  --tf-border:      rgba(96, 165, 250, 0.65);
+  --tf-badge-bg:    rgba(37, 99, 235, 0.13);
+  --tf-badge-text:  #1d4ed8;
+  --tf-badge-bdr:   rgba(37, 99, 235, 0.30);
+}
+
+/* AFTERNOON  14:00 – 17:00 — Warm golden sunshine light */
+html.theme-afternoon {
+  --tf-bg:          linear-gradient(158deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+  --tf-header:      rgba(255, 251, 235, 0.97);
+  --tf-border:      rgba(252, 211, 77, 0.70);
+  --tf-badge-bg:    rgba(180, 83, 9, 0.12);
+  --tf-badge-text:  #92400e;
+  --tf-badge-bdr:   rgba(180, 83, 9, 0.30);
+}
+
+/* SUNSET  17:00 – 20:00 — Fiery orange-to-violet sky */
+html.theme-sunset {
+  --tf-bg:          linear-gradient(175deg, #ff6b35 0%, #d4185c 35%, #6a1b9a 65%, #1a237e 100%);
+  --tf-header:      rgba(80, 15, 110, 0.88);
+  --tf-border:      rgba(249, 115, 22, 0.38);
+  --tf-badge-bg:    rgba(249, 115, 22, 0.22);
+  --tf-badge-text:  #fdba74;
+  --tf-badge-bdr:   rgba(249, 115, 22, 0.4);
+}
+
+/* EVENING  20:00 – 24:00 — Deep indigo night */
+html.theme-evening {
+  --tf-bg:          linear-gradient(160deg, #0f172a 0%, #1e293b 60%, #0d1525 100%);
+  --tf-header:      rgba(13, 20, 38, 0.97);
+  --tf-border:      rgba(30, 58, 95, 0.85);
+  --tf-badge-bg:    rgba(56, 189, 248, 0.16);
+  --tf-badge-text:  #7dd3fc;
+  --tf-badge-bdr:   rgba(56, 189, 248, 0.33);
+}
+
+/* ──────────────────────────────────────────────────────────
+   BODY BACKGROUND — overrides Tailwind bg-background-light/dark
+   ────────────────────────────────────────────────────────── */
+html.theme-night     body,
+html.theme-dawn      body,
+html.theme-sunrise   body,
+html.theme-morning   body,
+html.theme-noon      body,
+html.theme-afternoon body,
+html.theme-sunset    body,
+html.theme-evening   body {
+  background: var(--tf-bg) !important;
+  background-attachment: fixed !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   HEADER TINTING
+   Uses backdrop-blur for light themes, solid for dark
+   ────────────────────────────────────────────────────────── */
+html.theme-dawn      header,
+html.theme-sunrise   header,
+html.theme-morning   header,
+html.theme-noon      header,
+html.theme-afternoon header {
+  background-color: var(--tf-header) !important;
+  border-bottom-color: var(--tf-border) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+html.theme-night   header,
+html.theme-sunset  header,
+html.theme-evening header {
+  background-color: var(--tf-header) !important;
+  border-bottom-color: var(--tf-border) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   CARD TINTING (light themes only)
+   Gives white cards a faint atmospheric wash
+   ────────────────────────────────────────────────────────── */
+html.theme-dawn .bg-white {
+  background: linear-gradient(145deg, rgba(255,243,252,0.92), rgba(255,255,255,0.96)) !important;
+  border-color: var(--tf-border) !important;
+}
+html.theme-sunrise .bg-white {
+  background: linear-gradient(145deg, rgba(255,252,240,0.93), rgba(255,255,255,0.97)) !important;
+  border-color: var(--tf-border) !important;
+}
+html.theme-morning .bg-white {
+  background: linear-gradient(145deg, rgba(240,252,255,0.93), rgba(255,255,255,0.97)) !important;
+  border-color: var(--tf-border) !important;
+}
+html.theme-noon .bg-white {
+  background: linear-gradient(145deg, rgba(219,234,254,0.92), rgba(255,255,255,0.97)) !important;
+  border-color: var(--tf-border) !important;
+}
+html.theme-afternoon .bg-white {
+  background: linear-gradient(145deg, rgba(255,251,235,0.93), rgba(255,255,255,0.97)) !important;
+  border-color: var(--tf-border) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   TIME MODE BADGE  (replaces the dark/light toggle button)
+   ────────────────────────────────────────────────────────── */
+.tf-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px 5px 9px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid var(--tf-badge-bdr);
+  background: var(--tf-badge-bg);
+  color: var(--tf-badge-text);
+  transition: transform 0.2s ease, filter 0.2s ease !important;
+  line-height: 1;
+}
+.tf-time-badge:hover {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+.tf-time-badge .tf-badge-emoji {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+/* ──────────────────────────────────────────────────────────
+   THEME PICKER DROPDOWN
+   ────────────────────────────────────────────────────────── */
+.tf-theme-menu {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  min-width: 220px;
+  max-width: 240px;
+  background: var(--tf-card-bg, #fff);
+  border: 1px solid var(--tf-border, #dde1e7);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08);
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.dark .tf-theme-menu {
+  background: #1a2433;
+  border-color: #2d3f55;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+.tf-theme-menu-open {
+  display: flex;
+}
+.tf-theme-divider {
+  height: 1px;
+  background: var(--tf-border, #dde1e7);
+  margin: 4px 2px;
+}
+.dark .tf-theme-divider {
+  background: #2d3f55;
+}
+.tf-theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--tf-text, #1a1a2e);
+  text-align: left;
+  transition: background 0.15s;
+}
+.dark .tf-theme-option {
+  color: #e2e8f0;
+}
+.tf-theme-option:hover {
+  background: var(--tf-hover-bg, rgba(13,127,242,0.08));
+}
+.tf-theme-option.tf-theme-active {
+  background: rgba(13,127,242,0.12);
+  color: #0d7ff2;
+  font-weight: 700;
+}
+.dark .tf-theme-option.tf-theme-active {
+  background: rgba(13,127,242,0.18);
+  color: #60b4ff;
+}
+.tf-opt-emoji {
+  font-size: 1.15em;
+  line-height: 1;
+  width: 0;
+  text-align: center;
+  flex-shrink: 0;
+  display: none;
+}
+.tf-opt-label {
+  flex: 1;
+  line-height: 1.4;
+  text-align: left;
+}
+.tf-opt-tag {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.tf-tag-dark {
+  background: rgba(99,102,241,0.15);
+  color: #6366f1;
+}
+.dark .tf-tag-dark {
+  background: rgba(99,102,241,0.25);
+  color: #a5b4fc;
+}
+.tf-tag-light {
+  background: rgba(234,179,8,0.15);
+  color: #b45309;
+}
+.dark .tf-tag-light {
+  background: rgba(234,179,8,0.2);
+  color: #fcd34d;
+}
+
+/* ──────────────────────────────────────────────────────────
+   SIDEBAR TINTING (admin dark themes — aside nav only)
+   ────────────────────────────────────────────────────────── */
+html.theme-sunset  aside nav,
+html.theme-evening aside nav,
+html.theme-night   aside nav {
+  background-color: rgba(10, 8, 22, 0.97) !important;
+  border-color: var(--tf-border) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   LOGIN & REGISTER FULL-PAGE BACKGROUND
+   ────────────────────────────────────────────────────────── */
+html.theme-dawn      .min-h-screen,
+html.theme-sunrise   .min-h-screen,
+html.theme-morning   .min-h-screen,
+html.theme-noon      .min-h-screen,
+html.theme-afternoon .min-h-screen {
+  background: transparent !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   BODY GRADIENT OVERLAY — adds subtle radial light effect
+   ────────────────────────────────────────────────────────── */
+html.theme-dawn      body::before,
+html.theme-sunrise   body::before,
+html.theme-morning   body::before,
+html.theme-noon      body::before,
+html.theme-afternoon body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,255,255,0.45), transparent);
+}
+html.theme-sunset  body::before,
+html.theme-evening body::before,
+html.theme-night   body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,255,255,0.04), transparent);
+}
+
+/* Make sure main content sits above the pseudo overlay */
+body > *:not(style):not(script) {
+  position: relative;
+  z-index: 1;
+}

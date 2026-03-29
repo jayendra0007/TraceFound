@@ -1,0 +1,67 @@
+===================================================================
+TRACEFOUND HOSTINGER DEPLOYMENT CHECKLIST
+===================================================================
+
+PRE-DEPLOYMENT (Local):
+[ ] Update requirements.txt with prod dependencies
+[ ] Create .env file with production values
+[ ] Set DEBUG=False in config
+[ ] Generate secure SECRET_KEY (use os.urandom(16).hex())
+[ ] Test app locally: python app.py
+[ ] Remove debug code and print statements
+[ ] Verify database initializes correctly
+
+HOSTINGER SETUP:
+[ ] Create Hostinger account and purchase domain
+[ ] Enable SSH access in Hostinger
+[ ] Verify SSH credentials work
+[ ] Create project directory on server
+[ ] Ensure Python 3.9+ available
+
+UPLOAD & SETUP:
+[ ] Upload project files to Hostinger
+[ ] Create virtual environment
+[ ] Install production dependencies
+[ ] Create instance directory (for database)
+[ ] Copy .env file to server
+[ ] Initialize database on server
+
+CONFIGURATION:
+[ ] Configure Nginx reverse proxy
+[ ] Setup Let's Encrypt SSL certificate
+[ ] Configure Supervisor for auto-restart
+[ ] Verify email SMTP credentials
+[ ] Setup domain DNS records
+[ ] Configure firewall rules (80, 443, 22)
+
+TESTING:
+[ ] Test app loads: curl http://localhost:5000
+[ ] Test website: open browser to domain
+[ ] Register test user
+[ ] Report test item
+[ ] Verify email sent
+[ ] Test admin panel
+[ ] Test on mobile
+[ ] Check page load times
+
+MONITORING:
+[ ] Setup log monitoring
+[ ] Setup error alerts
+[ ] Monitor disk space
+[ ] Monitor CPU usage
+[ ] Monitor memory usage
+[ ] Setup automated backups
+[ ] Document access passwords
+
+PRODUCTION:
+[ ] Set DEBUG=False (verify)
+[ ] Disable development mode
+[ ] Enable caching
+[ ] Setup rate limiting
+[ ] Enable HTTPS only
+[ ] Redirect HTTP to HTTPS
+[ ] Setup daily backups
+[ ] Monitor uptime
+[ ] Keep dependencies updated
+
+===================================================================

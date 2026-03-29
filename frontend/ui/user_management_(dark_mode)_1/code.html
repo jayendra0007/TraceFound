@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Management - TraceFound</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                        "slate-card": "#1a2234",
+                        "slate-border": "#222f49",
+                        "text-muted": "#90a4cb"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-64 flex flex-col justify-between border-r border-slate-border bg-background-dark p-6 overflow-y-auto">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1">
+<span class="material-symbols-outlined text-white">fingerprint</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-normal">TraceFound</h1>
+<p class="text-text-muted text-xs font-normal">Enterprise Admin</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-text-muted hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-card text-white" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium">Team</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-muted hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">folder</span>
+<p class="text-sm font-medium">Projects</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-muted hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-muted hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<p class="text-sm font-medium">Security</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-muted hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<p class="text-sm font-medium">Logs</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto">
+<button class="w-full flex cursor-pointer items-center justify-center rounded-xl h-11 bg-primary text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span>Invite User</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between border-b border-slate-border bg-background-dark px-8 py-4">
+<div class="flex items-center gap-6">
+<h2 class="text-white text-lg font-bold">User Management</h2>
+<label class="flex flex-col w-72">
+<div class="flex items-center rounded-xl bg-slate-card px-4 border border-slate-border focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-text-muted">search</span>
+<input class="w-full border-none bg-transparent text-white focus:ring-0 text-sm py-2 px-3 placeholder:text-text-muted" placeholder="Search members..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-card border border-slate-border text-white hover:bg-slate-border transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-card border border-slate-border text-white hover:bg-slate-border transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+<div class="h-10 w-10 rounded-full border-2 border-primary bg-center bg-cover" data-alt="User profile avatar image in dark theme" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAObG6cyepa29wO9pNtM_nYft4eEPz1OLOR4jqOdn5WBoN_WUOvCk__4R9goO_zXne0H85gprhfPDPY99oLulFTGxqfJjPeSjpRwuOkCp4zdn3CnVvCTVPqzH6skZiMtrz_aZamPEH-PC3a3mTT0Jr5HZYlmdlFOpOK_i-euMJI7fSIB2XqH8_xXHmZbVxapImFC1QfItROEie6SMvqbsMQ9z7l49cWZBIhVqTUXlzF94T9B1rMTagu5llUe-C7voiYpmtynv-PIBc");'></div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto bg-background-dark p-8">
+<div class="max-w-[1200px] mx-auto space-y-6">
+<!-- PageHeading -->
+<div class="flex items-end justify-between">
+<div class="space-y-2">
+<h1 class="text-white text-4xl font-black tracking-tight">Team Members</h1>
+<p class="text-text-muted text-base">Manage your enterprise team members and their access levels.</p>
+</div>
+<button class="flex items-center gap-2 rounded-xl px-5 py-2.5 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:translate-y-[-1px] transition-transform">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Add Member</span>
+</button>
+</div>
+<!-- Tabs -->
+<div class="border-b border-slate-border flex gap-8">
+<a class="border-b-2 border-primary text-white pb-3 text-sm font-bold" href="#">All Users</a>
+<a class="border-b-2 border-transparent text-text-muted pb-3 text-sm font-bold hover:text-white transition-colors" href="#">Admins</a>
+<a class="border-b-2 border-transparent text-text-muted pb-3 text-sm font-bold hover:text-white transition-colors" href="#">External</a>
+</div>
+<!-- ToolBar -->
+<div class="flex justify-between items-center py-2">
+<div class="flex gap-3">
+<button class="p-2.5 rounded-lg bg-slate-card text-text-muted border border-slate-border hover:text-white transition-colors">
+<span class="material-symbols-outlined">tune</span>
+</button>
+<button class="p-2.5 rounded-lg bg-slate-card text-text-muted border border-slate-border hover:text-white transition-colors">
+<span class="material-symbols-outlined">swap_vert</span>
+</button>
+<button class="p-2.5 rounded-lg bg-slate-card text-text-muted border border-slate-border hover:text-white transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+<button class="flex items-center gap-2 rounded-xl h-10 px-4 bg-slate-card border border-slate-border text-white text-sm font-bold hover:bg-slate-border transition-colors">
+<span>Bulk Actions</span>
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+</div>
+<!-- User Table Container -->
+<div class="bg-slate-card border border-slate-border rounded-xl overflow-hidden shadow-2xl">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-border bg-slate-card/50">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">User</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">Role</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">Activity</th>
+<th class="px-6 py-4 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-border">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-border/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-slate-border" data-alt="Avatar of user Jayendra K Chauhan" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADj7z-GEJrxiSzDCVce92oRyNiTztPVt5mE9gUz4bcdQbhqomwG5ZsNFHCj8GzPkBPKb-R2C2HfoKAP8XMpVw5zou5BZipo5OuPlKeGxMGejJTaZ3j9kIQViZFyMxmO98z8uXdZUaSp76rron-olEpKTt-Z1QvEaSlo7hJ-21cwteD_4kgLZhJDMJ5L7xXXhoAaGYpgQ3iJsTAO_EgwZpxyHLJvwBls43yQHSKkBYOs0gHkKEXZzlz-8MOMG3TtImUvAoVNXAQP0I");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Jayendra K Chauhan</span>
+<span class="text-xs text-text-muted">jayendra.chauhan@tracefound.io</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-white">Super Admin</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-text-muted">Last seen 2m ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-border/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-slate-border" data-alt="Avatar of user Marcus Thorne" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC7CZCfgX0QmUJfsTWSY8v-fRUDVqDRJ9KP3dLGkQzJixkdxmEiAMrsLWHb_7sDycPqFuGumoTXKeB18sZnTiPhVLadKem-10Qfl2chAMMd79CSvDtuY5oxTb8LSlUD3GXM-lYBRP1sFqtnJRxSBh91w6w7i8DOUa0LoM8ikN5Btzi7l2a0VtNWFHnMbY8nE6IS6JhklSeSnV_dh5MwNy8Ckr6pzFaecWFO8jkOBqpLWeG4lGsNSFOi1kP21cluIhTSHohMzLl_dnA");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Marcus Thorne</span>
+<span class="text-xs text-text-muted">m.thorne@tracefound.io</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-white">Editor</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400">
+<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                                            Away
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-text-muted">Last seen 1h ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-border/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-slate-border" data-alt="Avatar of user Elara Vance" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCMXWPHQKEYBeL86o3y6x2bpltgVFIuLGpasrejHSN8R-XjFWsYYdvvM-CwKqrGI9Dyv-GVFSNhhG4PJpOzbvgtslZkmmCb_vh0F5kXdZ9x5Ld7W0GMQx5WPCYgd8255OlE_AZIqO5cpCjiA7mZ4VeP0ulj7lZMQptfZAIuTKC0E3v2vPT4hOohN4hGWe73ZHh4yq6OMf66Iw0T_W_nEZ0YgOzC2O6qwlMK5I_wj1cmDGoCv7Ai5PndJQ176X0d9aaBJPlzkcvxLyY");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Elara Vance</span>
+<span class="text-xs text-text-muted">e.vance@tracefound.io</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-white">Viewer</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-500/10 text-text-muted">
+<span class="h-1.5 w-1.5 rounded-full bg-text-muted"></span>
+                                            Offline
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-text-muted">Last seen 2d ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-slate-border bg-slate-card/50">
+<span class="text-xs text-text-muted">Showing 1 to 3 of 42 members</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-xs font-bold text-text-muted hover:text-white border border-slate-border rounded-lg bg-slate-card">Previous</button>
+<button class="px-4 py-2 text-xs font-bold text-white border border-slate-border rounded-lg bg-slate-border">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

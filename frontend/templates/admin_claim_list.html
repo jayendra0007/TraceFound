@@ -1,0 +1,101 @@
+{% extends "admin_base.html" %}
+{% block content %}
+<!-- Page Header -->
+<section class="bg-white dark:bg-slate-card rounded-2xl border border-[#dddbe6] dark:border-slate-border p-6 shadow-sm mb-6">
+<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+<div>
+<p class="text-xs uppercase tracking-[0.2em] text-[#686189] dark:text-text-muted font-semibold">Claims Management</p>
+<h3 class="text-2xl font-display font-bold text-[#121118] dark:text-white mt-2">Claim Verification Requests</h3>
+<p class="text-sm text-[#686189] dark:text-text-muted mt-2">Review and manage all claim requests</p>
+</div>
+</div>
+</section>
+
+<!-- Claims Table -->
+<section class="bg-white dark:bg-slate-card rounded-2xl border border-[#dddbe6] dark:border-slate-border shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-[#121118] dark:text-white text-lg font-display font-bold">All Claims</h3>
+<p class="text-xs text-[#686189] dark:text-text-muted mt-1">{{ claims|length }} total claims in the system</p>
+</div>
+<a href="/admin/export/claims" class="flex items-center gap-2 px-4 h-10 border border-slate-200 dark:border-[#324d67] rounded-lg text-sm font-medium text-slate-600 dark:text-white hover:bg-slate-50 dark:hover:bg-[#233648]">
+<span class="material-symbols-outlined text-lg">download</span>
+Export CSV
+</a>
+</div>
+
+{% if claims %}
+<div class="overflow-x-auto" style="pointer-events: auto;">
+<table class="min-w-full text-sm" style="pointer-events: auto;">
+<thead>
+<tr class="text-left text-[#686189] dark:text-text-muted border-b border-[#eeeaf7] dark:border-slate-border">
+<th class="py-3 pr-4 font-semibold">Claim Code</th>
+<th class="py-3 pr-4 font-semibold">Claimant</th>
+<th class="py-3 pr-4 font-semibold">Item</th>
+<th class="py-3 pr-4 font-semibold">Item Type</th>
+<th class="py-3 pr-4 font-semibold">Status</th>
+<th class="py-3 pr-4 font-semibold">Risk Level</th>
+<th class="py-3 pr-4 font-semibold">Submitted</th>
+<th class="py-3 font-semibold">Actions</th>
+</tr>
+</thead>
+<tbody style="pointer-events: auto;">
+{% for claim in claims %}
+<tr class="border-b border-[#f0edf7] dark:border-slate-border hover:bg-background-light dark:hover:bg-slate-700/50 transition-colors">
+<td class="py-4 pr-4 font-semibold text-[#121118] dark:text-white">{{ claim.claim_code }}</td>
+<td class="py-4 pr-4 text-[#121118] dark:text-white">{{ claim.claimant_name }}</td>
+<td class="py-4 pr-4 text-[#121118] dark:text-white">{{ claim.item_name or '—' }}</td>
+<td class="py-4 pr-4"><span class="px-2 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 text-xs font-bold">{{ claim.item_type | title }}</span></td>
+<td class="py-4 pr-4">
+{% if claim.status == 'pending' %}
+<span class="px-2 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 text-xs font-bold">Pending</span>
+{% elif claim.status == 'approved' %}
+<span class="px-2 py-1 rounded-full bg-green-100 dark:bg-green-950 text-green-600 dark:text-green-400 text-xs font-bold">Approved</span>
+{% elif claim.status == 'rejected' %}
+<span class="px-2 py-1 rounded-full bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 text-xs font-bold">Rejected</span>
+{% endif %}
+</td>
+<td class="py-4 pr-4">
+{% if claim.risk_level %}
+<span class="px-2 py-1 rounded-full text-xs font-bold
+{% if claim.risk_level == 'High' or claim.risk_level == 'high' %}
+bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400
+{% elif claim.risk_level == 'Medium' or claim.risk_level == 'medium' %}
+bg-yellow-100 dark:bg-yellow-950 text-yellow-600 dark:text-yellow-400
+{% else %}
+bg-green-100 dark:bg-green-950 text-green-600 dark:text-green-400
+{% endif %}
+">{{ claim.risk_level }}</span>
+{% endif %}
+</td>
+<td class="py-4 pr-4 text-[#686189] dark:text-text-muted text-xs">{{ claim.submitted_at[:10] if claim.submitted_at else 'N/A' }}</td>
+<td class="py-4" style="pointer-events: auto;">
+{% if claim.status == 'pending' %}
+<div class="flex gap-2" style="pointer-events: auto;">
+<form method="POST" action="/admin/claims/{{ claim.id }}/approve" style="display: inline; pointer-events: auto;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+<button type="submit" class="px-3 py-1 rounded-lg bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400 text-xs font-bold hover:bg-green-200 dark:hover:bg-green-900 transition-colors cursor-pointer" style="pointer-events: auto;">Approve</button>
+</form>
+<form method="POST" action="/admin/claims/{{ claim.id }}/reject" style="display: inline; pointer-events: auto;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+<button type="submit" class="px-3 py-1 rounded-lg bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-400 text-xs font-bold hover:bg-red-200 dark:hover:bg-red-900 transition-colors cursor-pointer" style="pointer-events: auto;">✕ Reject</button>
+</form>
+</div>
+{% else %}
+<span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 text-xs font-semibold">{{ claim.status | title }}</span>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="py-12 text-center">
+<span class="material-symbols-outlined text-5xl text-[#686189] dark:text-text-muted block mb-2">task_alt</span>
+<p class="text-[#686189] dark:text-text-muted font-medium">No pending claims at this time</p>
+<p class="text-xs text-[#686189] dark:text-text-muted mt-1">All claims have been reviewed</p>
+</div>
+{% endif %}
+</section>
+{% endblock %}

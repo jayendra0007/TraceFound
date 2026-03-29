@@ -1,0 +1,177 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 2rem;">
+    <h1>Message Moderation</h1>
+    
+    {% if reports %}
+    <div class="moderation-panel">
+        <div style="margin-bottom: 1rem; color: #666;">
+            <strong>{{ reports|length }} pending reports</strong>
+        </div>
+        
+        {% for report in reports %}
+        <div class="report-card" id="report_{{ report.id }}" style="
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: #fafafa;
+        ">
+            <!-- Header -->
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                <div>
+                    <h3 style="margin: 0; color: #333;">{{ report.reporter_name or 'Anonymous' }} reported a message</h3>
+                    <small style="color: #999;">Reported on {{ report.created_at }}</small>
+                </div>
+                <span class="badge" style="background: #ff6b6b; color: white; padding: 0.5rem 1rem; border-radius: 999px;">
+                    {{ report.message_type.upper() }}
+                </span>
+            </div>
+            
+            <!-- Reason -->
+            <div style="margin-bottom: 1rem; padding: 1rem; background: #fff; border-radius: 4px; border-left: 4px solid #ff6b6b;">
+                <strong style="color: #ff6b6b;">Reason for Report:</strong>
+                <p style="margin: 0.5rem 0 0 0; color: #333;">{{ report.reason }}</p>
+            </div>
+            
+            <!-- Message Content (if available) -->
+            <div style="margin-bottom: 1rem; padding: 1rem; background: #f0f0f0; border-radius: 4px; max-height: 200px; overflow-y: auto;">
+                <strong>Message Content:</strong>
+                <p style="margin: 0.5rem 0 0 0; color: #333; word-wrap: break-word;">
+                    [Message ID: {{ report.message_id }}]
+                </p>
+            </div>
+            
+            <!-- Reported By -->
+            <div style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">
+                <strong>Reported by:</strong> {{ report.reporter_name or 'User #' ~ report.reported_by }}
+            </div>
+            
+            <!-- Moderation Actions -->
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button class="btn btn-success" onclick="moderateReport({{ report.id }}, 'approved')">
+                    Approve (Keep Message)
+                </button>
+                <button class="btn btn-warning" onclick="moderateReport({{ report.id }}, 'rejected')">
+                    Reject (Dismiss Report)
+                </button>
+                <button class="btn btn-danger" onclick="moderateReport({{ report.id }}, 'deleted')">
+                    Delete Message
+                </button>
+            </div>
+            
+            <!-- Notes -->
+            <div style="margin-top: 1rem;">
+                <textarea id="notes_{{ report.id }}" placeholder="Add moderation notes (optional)..." 
+                          style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; min-height: 80px; resize: vertical;"></textarea>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 3rem; background: #f5f5f5; border-radius: 8px;">
+        <h3 style="color: #999;">No Pending Reports</h3>
+        <p style="color: #999;">All messages have been reviewed</p>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function moderateReport(reportId, action) {
+    const notes = document.getElementById('notes_' + reportId).value || '';
+    
+    if (!confirm('Are you sure you want to ' + action + ' this report?')) {
+        return;
+    }
+    
+    fetch('/admin/moderation/moderate', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            'report_id': reportId,
+            'action': action,
+            'notes': notes
+        })
+    }).then(response => response.json())
+      .then(data => {
+        if (data.success) {
+            // Remove the report card from view
+            const reportCard = document.getElementById('report_' + reportId);
+            reportCard.style.transition = 'opacity 0.3s';
+            reportCard.style.opacity = '0';
+            setTimeout(() => {
+                reportCard.remove();
+                
+                // If no more reports, show success message
+                if (document.querySelectorAll('.report-card').length === 0) {
+                    document.querySelector('.moderation-panel').innerHTML = `
+                        <div style="text-align: center; padding: 3rem; background: #d4edda; border-radius: 8px;">
+                            <h3 style="color: #155724;">All reports processed!</h3>
+                            <p style="color: #155724;">Great job keeping the community safe</p>
+                        </div>
+                    `;
+                }
+            }, 300);
+        } else {
+            alert(data.error || 'Failed to moderate report');
+        }
+    }).catch(error => {
+        alert('Error: ' + error);
+    });
+}
+</script>
+
+<style>
+.report-card {
+    transition: all 0.3s;
+}
+
+.report-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #218838;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: black;
+}
+
+.btn-warning:hover {
+    background: #e0a800;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+</style>
+{% endblock %}

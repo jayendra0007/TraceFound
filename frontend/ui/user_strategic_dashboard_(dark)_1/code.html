@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Strategic Dashboard (Dark)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0a66c2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="flex w-64 flex-col bg-background-light dark:bg-background-dark border-r border-[#223649] h-full">
+<div class="flex flex-col h-full p-4 justify-between">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="TraceFound corporate logo in blue and white" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqP39eXl0Ea8phorWiit8uenbzxzfX_bdGcghScM9izS_3ZYhHUZsBehNywTtaq4OANOYipPngo8-eWuzpQQxBum_LIuMFiS3eQoM5JGYv10aCbqE1PWSdl7xQBiZiSujn1xBmEo_dEFpzV5uqtPNfo59USlQyjRh5F0jxI34OqcYxxghSLW2_ckme9FgI0qRvr_op9813Mang7U_KJKidyE9mbgRiBybhVMeMzK31c1t2Dt9kYslJ0nDr3Pxq26dUlfk78tUb_OU");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-normal">TraceFound</h1>
+<p class="text-[#90adcb] text-xs font-normal leading-normal">Enterprise Tier</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[#223649] text-white cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-[#90adcb] hover:bg-[#223649]/50 hover:text-white rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<p class="text-sm font-medium">Analytics</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-[#90adcb] hover:bg-[#223649]/50 hover:text-white rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">explore</span>
+<p class="text-sm font-medium">Strategy</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-[#90adcb] hover:bg-[#223649]/50 hover:text-white rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">folder_open</span>
+<p class="text-sm font-medium">Resources</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-[#90adcb] hover:bg-[#223649]/50 hover:text-white rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium">Team</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-[#90adcb] hover:bg-[#223649]/50 hover:text-white rounded-xl cursor-pointer mt-4">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</div>
+</nav>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center rounded-xl h-11 px-4 bg-primary text-white text-sm font-bold tracking-[0.015em]">
+<span class="truncate">New Project</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col overflow-y-auto">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#223649] px-8 py-4 bg-background-light dark:bg-background-dark sticky top-0 z-10">
+<div class="flex items-center gap-8">
+<label class="flex flex-col min-w-64 !h-10">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+<div class="text-[#90adcb] flex border-none bg-[#223649] items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-white focus:outline-0 focus:ring-0 border-none bg-[#223649] h-full placeholder:text-[#90adcb] px-4 rounded-l-none pl-2 text-sm font-normal" placeholder="Search strategy or assets..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl size-10 bg-[#223649] text-white">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl size-10 bg-[#223649] text-white">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+</button>
+<button class="flex items-center justify-center rounded-xl size-10 bg-[#223649] text-white">
+<span class="material-symbols-outlined text-[20px]">light_mode</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-[#223649] mx-2"></div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-[#223649]" data-alt="User profile avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJlpY2YQSsGzfVDLqs4MFMTQxcD0sEnMxt_On0rQqOCUcz2qaARAs-LnibNktnBIsX_f3d0WzaXM_3ADptdDdyPBwV_Bc1T5sIhOsrBKSiEHnYyaRP72FQwlDfCvePFMn2FvNh-cgMkK_o4tJz0RVoPfq41rccTo5ZtlzSnOQ6LNvDJYaxjTuzLYk80F9mWB03O3UOraNb_tIjD78cBWhAn3OFpFAJQsgC9wut3g2HUiIFRfEBcfuOqHNYC742pYSOlgPUwOnfZdE");'></div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-8 max-w-[1200px] mx-auto w-full">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 mb-8">
+<div class="flex flex-col gap-2">
+<p class="text-white text-4xl font-black leading-tight tracking-[-0.033em]">Strategic Overview</p>
+<p class="text-[#90adcb] text-base font-normal leading-normal">Global monitoring and performance metrics for Q4 2024</p>
+</div>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-xl h-11 px-5 bg-[#223649] text-white text-sm font-bold tracking-[0.015em] hover:bg-[#314d68] transition-colors">
+<span class="material-symbols-outlined mr-2 text-[18px]">download</span>
+<span class="truncate">Export Report</span>
+</button>
+</div>
+<!-- Stats KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="flex flex-col gap-3 rounded-xl p-6 border border-[#314d68] bg-[#1a2632]">
+<div class="flex justify-between items-start">
+<p class="text-[#90adcb] text-sm font-medium uppercase tracking-wider">Total Assets</p>
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<p class="text-white tracking-light text-3xl font-bold leading-tight">1,284</p>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#0bda5b] text-[18px]">trending_up</span>
+<p class="text-[#0bda5b] text-sm font-semibold">+12.5%</p>
+<p class="text-[#90adcb] text-xs font-normal">vs last month</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl p-6 border border-[#314d68] bg-[#1a2632]">
+<div class="flex justify-between items-start">
+<p class="text-[#90adcb] text-sm font-medium uppercase tracking-wider">Risk Index</p>
+<span class="material-symbols-outlined text-[#fa6238]">warning</span>
+</div>
+<p class="text-white tracking-light text-3xl font-bold leading-tight">14.2%</p>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#fa6238] text-[18px]">trending_down</span>
+<p class="text-[#fa6238] text-sm font-semibold">-3.1%</p>
+<p class="text-[#90adcb] text-xs font-normal">vs last week</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl p-6 border border-[#314d68] bg-[#1a2632]">
+<div class="flex justify-between items-start">
+<p class="text-[#90adcb] text-sm font-medium uppercase tracking-wider">Strategic Velocity</p>
+<span class="material-symbols-outlined text-primary">speed</span>
+</div>
+<p class="text-white tracking-light text-3xl font-bold leading-tight">92.8%</p>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#0bda5b] text-[18px]">trending_up</span>
+<p class="text-[#0bda5b] text-sm font-semibold">+5.2%</p>
+<p class="text-[#90adcb] text-xs font-normal">on target</p>
+</div>
+</div>
+</div>
+<!-- Section Header -->
+<div class="flex items-center justify-between pb-4 border-b border-[#223649] mb-6">
+<h2 class="text-white text-[22px] font-bold tracking-[-0.015em]">Recent Strategic Items</h2>
+<button class="text-primary text-sm font-semibold hover:underline">View All Activities</button>
+</div>
+<!-- Grid List of Items -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-[#314d68] bg-[#1a2632] hover:bg-[#223649]/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">rocket_launch</span>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-base font-semibold">Project Apollo Expansion</p>
+<p class="text-[#90adcb] text-sm">Deployment to APAC regions</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="hidden sm:flex flex-col items-end">
+<p class="text-white text-sm font-medium">In Progress</p>
+<div class="w-24 h-1.5 bg-[#223649] rounded-full mt-1.5">
+<div class="w-[65%] h-full bg-primary rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-[#90adcb] hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-[#314d68] bg-[#1a2632] hover:bg-[#223649]/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-lg bg-[#fa6238]/20 flex items-center justify-center text-[#fa6238]">
+<span class="material-symbols-outlined text-[28px]">security</span>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-base font-semibold">Security Protocol Alpha</p>
+<p class="text-[#90adcb] text-sm">Critical infrastructure update</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="hidden sm:flex flex-col items-end">
+<p class="text-white text-sm font-medium">Pending Review</p>
+<div class="w-24 h-1.5 bg-[#223649] rounded-full mt-1.5">
+<div class="w-[30%] h-full bg-[#fa6238] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-[#90adcb] hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-[#314d68] bg-[#1a2632] hover:bg-[#223649]/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-lg bg-[#0bda5b]/20 flex items-center justify-center text-[#0bda5b]">
+<span class="material-symbols-outlined text-[28px]">verified</span>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-base font-semibold">Quarterly Compliance</p>
+<p class="text-[#90adcb] text-sm">Audit completed for all sectors</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="hidden sm:flex flex-col items-end">
+<p class="text-white text-sm font-medium">Completed</p>
+<div class="w-24 h-1.5 bg-[#223649] rounded-full mt-1.5">
+<div class="w-full h-full bg-[#0bda5b] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-[#90adcb] hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Strategic Map/Activity Chart Preview -->
+<div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="rounded-xl border border-[#314d68] bg-[#1a2632] p-6 h-64 overflow-hidden relative">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-white font-bold">Market Penetration</h3>
+<span class="material-symbols-outlined text-[#90adcb]">public</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 top-16 bg-center bg-cover opacity-50" data-alt="Dark stylized global map with data points" data-location="Global" style="background-image: url('https://placeholder.pics/svg/300');"></div>
+<div class="relative z-10 flex h-full items-center justify-center pointer-events-none">
+<p class="text-[#90adcb] text-sm italic">Global monitoring active...</p>
+</div>
+</div>
+<div class="rounded-xl border border-[#314d68] bg-[#1a2632] p-6 h-64 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-white font-bold">Strategic Velocity Trend</h3>
+<span class="material-symbols-outlined text-[#90adcb]">monitoring</span>
+</div>
+<div class="flex-1 flex items-end gap-2 pb-2">
+<div class="flex-1 bg-primary/20 rounded-t h-[40%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t h-[60%]"></div>
+<div class="flex-1 bg-primary/30 rounded-t h-[55%]"></div>
+<div class="flex-1 bg-primary/60 rounded-t h-[80%]"></div>
+<div class="flex-1 bg-primary/50 rounded-t h-[70%]"></div>
+<div class="flex-1 bg-primary rounded-t h-[95%]"></div>
+<div class="flex-1 bg-primary/80 rounded-t h-[85%]"></div>
+</div>
+<div class="flex justify-between mt-2 text-[10px] text-[#90adcb] font-medium uppercase">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

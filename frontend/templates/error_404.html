@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>404 - Page Not Found | TraceFound</title>
+<link href="/static/css/tailwind.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-6 font-[Inter]">
+    <div class="max-w-md w-full text-center">
+        <!-- Icon -->
+        <div class="mb-8 flex justify-center">
+            <div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-orange-600" style="font-size: 48px;">search_off</span>
+            </div>
+        </div>
+
+        <!-- Error Code -->
+        <h1 class="text-6xl font-bold text-gray-900 mb-4">404</h1>
+        
+        <!-- Title -->
+        <h2 class="text-2xl font-semibold text-gray-800 mb-4">Page Not Found</h2>
+        
+        <!-- Description -->
+        <p class="text-gray-600 mb-8">
+            The page you're looking for doesn't exist. It might have been moved or deleted.
+        </p>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">home</span>
+                Go Home
+            </a>
+            <a href="/browse" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">search</span>
+                Browse Items
+            </a>
+        </div>
+
+        <!-- Help Text -->
+        <p class="mt-8 text-sm text-gray-500">
+            Looking for lost items? Try our <a href="/browse" class="text-blue-600 hover:underline">browse page</a>.
+        </p>
+    </div>
+</body>
+</html>

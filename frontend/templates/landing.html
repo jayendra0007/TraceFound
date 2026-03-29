@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+{% include "partials/theme_bootstrap.html" %}
+<title>TraceFound Landing Page</title>
+<link href="/static/css/tailwind.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+{% include "partials/logo.html" %}
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#overview">Home</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#features">Features</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="/browse">Browse Items</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="/security-features">Security</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#support">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button id="themeToggle" class="hidden sm:flex size-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900 text-slate-700 dark:text-white hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+{% if session.get('user_id') %}
+<a class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all" href="/dashboard">
+    Dashboard
+</a>
+<a class="hidden sm:block border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 px-5 py-2 rounded-lg text-sm font-bold transition-all" href="/user/logout">
+    Logout
+</a>
+{% else %}
+<a class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all" href="/login">
+    Login
+</a>
+<a class="hidden sm:block border border-primary text-primary hover:bg-primary hover:text-white px-5 py-2 rounded-lg text-sm font-bold transition-all" href="/register">
+    Sign Up
+</a>
+{% endif %}
+</div>
+</div>
+</header>
+<main class="flex flex-col items-center">
+<!-- Hero Section -->
+<section class="w-full max-w-7xl px-6 lg:px-10 py-12 md:py-16" id="overview">
+<div class="relative overflow-hidden rounded-xl bg-slate-900 dark:bg-slate-800/50 border border-slate-800">
+<div class="absolute inset-0 opacity-20" data-alt="Abstract blue digital network grid pattern" style="background-image: radial-gradient(circle at 2px 2px, #0d7ff2 1px, transparent 0); background-size: 40px 40px;"></div>
+<div class="relative flex flex-col items-center justify-center text-center px-6 py-16 md:py-20 gap-6">
+<div class="flex flex-col gap-3 max-w-3xl">
+<h1 class="text-white text-3xl md:text-5xl font-black leading-tight tracking-tight">
+                            Smart Lost &amp; Found System
+                        </h1>
+<p class="text-slate-300 text-base md:text-lg font-normal leading-relaxed">
+                            Lost something? Found something? We help reunite items with their owners quickly and securely.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Quick Action Cards -->
+<section class="w-full max-w-7xl px-6 lg:px-10 py-8">
+<div class="flex flex-col gap-6">
+<div class="text-center">
+<h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-2">What Would You Like To Do?</h2>
+{% if session.get('user_id') %}
+<p class="text-slate-600 dark:text-slate-400">Choose an action below to get started</p>
+{% else %}
+<p class="text-slate-600 dark:text-slate-400">Login or Sign Up to access these features</p>
+{% endif %}
+</div>
+
+{% if session.get('user_id') %}
+<!-- User is logged in - Show active cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Report Lost Item -->
+<a href="/report-lost" class="group flex flex-col gap-4 p-6 rounded-xl border-2 border-blue-200 dark:border-blue-900/50 bg-blue-50 dark:bg-blue-950/30 hover:shadow-lg hover:scale-105 transition-all duration-200">
+<div class="flex items-center justify-between">
+<div class="size-12 bg-blue-500 rounded-lg flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<span class="material-symbols-outlined text-blue-500 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Report Lost Item</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Lost something? Report it here and let others help you find it</p>
+</div>
+</a>
+
+<!-- Report Found Item -->
+<a href="/report-found" class="group flex flex-col gap-4 p-6 rounded-xl border-2 border-green-200 dark:border-green-900/50 bg-green-50 dark:bg-green-950/30 hover:shadow-lg hover:scale-105 transition-all duration-200">
+<div class="flex items-center justify-between">
+<div class="size-12 bg-green-500 rounded-lg flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">check_circle</span>
+</div>
+<span class="material-symbols-outlined text-green-500 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Report Found Item</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Found something? Report it here to help return it to the owner</p>
+</div>
+</a>
+
+<!-- Browse Items -->
+<a href="/browse" class="group flex flex-col gap-4 p-6 rounded-xl border-2 border-purple-200 dark:border-purple-900/50 bg-purple-50 dark:bg-purple-950/30 hover:shadow-lg hover:scale-105 transition-all duration-200">
+<div class="flex items-center justify-between">
+<div class="size-12 bg-purple-500 rounded-lg flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+</div>
+<span class="material-symbols-outlined text-purple-500 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Browse Items</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Browse all lost and found items to see if we have yours</p>
+</div>
+</a>
+
+<!-- Claim Item -->
+<a href="/claim-item" class="group flex flex-col gap-4 p-6 rounded-xl border-2 border-orange-200 dark:border-orange-900/50 bg-orange-50 dark:bg-orange-950/30 hover:shadow-lg hover:scale-105 transition-all duration-200">
+<div class="flex items-center justify-between">
+<div class="size-12 bg-orange-500 rounded-lg flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">card_giftcard</span>
+</div>
+<span class="material-symbols-outlined text-orange-500 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Claim an Item</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Have a claim code? Use it here to claim your item</p>
+</div>
+</a>
+</div>
+
+{% else %}
+<!-- User is NOT logged in - Show locked cards but CLICKABLE - Opens login on click -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Report Lost Item - Clickable -->
+<a href="/report-lost" class="group flex flex-col gap-4 p-6 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900/50 hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/20 hover:shadow-lg hover:scale-105 transition-all duration-200 cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="size-12 bg-slate-400 group-hover:bg-blue-500 rounded-lg flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">lock</span>
+</div>
+<span class="material-symbols-outlined text-slate-500 group-hover:text-blue-500 transition-colors">arrow_forward</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-600 group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-blue-300 transition-colors">Report Lost Item</h3>
+<p class="text-sm text-slate-500 group-hover:text-slate-700 dark:text-slate-500 dark:group-hover:text-slate-300 leading-relaxed transition-colors">Lost something? Report it here and let others help you find it</p>
+<p class="text-xs font-semibold text-orange-600 dark:text-orange-400 mt-1">🔐 Login required</p>
+</div>
+</a>
+
+<!-- Report Found Item - Clickable -->
+<a href="/report-found" class="group flex flex-col gap-4 p-6 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900/50 hover:border-green-400 hover:bg-green-50 dark:hover:bg-green-950/20 hover:shadow-lg hover:scale-105 transition-all duration-200 cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="size-12 bg-slate-400 group-hover:bg-green-500 rounded-lg flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">lock</span>
+</div>
+<span class="material-symbols-outlined text-slate-500 group-hover:text-green-500 transition-colors">arrow_forward</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-600 group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-green-300 transition-colors">Report Found Item</h3>
+<p class="text-sm text-slate-500 group-hover:text-slate-700 dark:text-slate-500 dark:group-hover:text-slate-300 leading-relaxed transition-colors">Found something? Report it here to help return it to the owner</p>
+<p class="text-xs font-semibold text-orange-600 dark:text-orange-400 mt-1">🔐 Login required</p>
+</div>
+</a>
+
+<!-- Browse Items - Clickable -->
+<a href="/browse" class="group flex flex-col gap-4 p-6 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900/50 hover:border-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/20 hover:shadow-lg hover:scale-105 transition-all duration-200 cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="size-12 bg-slate-400 group-hover:bg-purple-500 rounded-lg flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">lock</span>
+</div>
+<span class="material-symbols-outlined text-slate-500 group-hover:text-purple-500 transition-colors">arrow_forward</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-600 group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-purple-300 transition-colors">Browse Items</h3>
+<p class="text-sm text-slate-500 group-hover:text-slate-700 dark:text-slate-500 dark:group-hover:text-slate-300 leading-relaxed transition-colors">Browse all lost and found items to see if we have yours</p>
+<p class="text-xs font-semibold text-orange-600 dark:text-orange-400 mt-1">🔐 Login required</p>
+</div>
+</a>
+
+<!-- Claim Item - Clickable -->
+<a href="/claim-item" class="group flex flex-col gap-4 p-6 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900/50 hover:border-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/20 hover:shadow-lg hover:scale-105 transition-all duration-200 cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="size-12 bg-slate-400 group-hover:bg-orange-500 rounded-lg flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">lock</span>
+</div>
+<span class="material-symbols-outlined text-slate-500 group-hover:text-orange-500 transition-colors">arrow_forward</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-600 group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-orange-300 transition-colors">Claim an Item</h3>
+<p class="text-sm text-slate-500 group-hover:text-slate-700 dark:text-slate-500 dark:group-hover:text-slate-300 leading-relaxed transition-colors">Have a claim code? Use it here to claim your item</p>
+<p class="text-xs font-semibold text-orange-600 dark:text-orange-400 mt-1">🔐 Login required</p>
+</div>
+</a>
+</div>
+{% endif %}
+</div>
+</section>
+
+<!-- Login Section -->
+{% if not session.get('user_id') %}
+<section class="w-full max-w-7xl px-6 lg:px-10 py-4">
+<div class="flex flex-col sm:flex-row gap-3 p-6 rounded-xl bg-slate-100 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
+<div class="flex-1">
+<h3 class="text-lg font-bold mb-1">Already have an account?</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400">Login to view your dashboard and manage your items</p>
+</div>
+<div class="flex items-center gap-3">
+<a href="/login" class="px-6 py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-all whitespace-nowrap">
+User Login
+</a>
+</div>
+</div>
+</section>
+{% endif %}
+<!-- How it Works Section -->
+<section class="w-full max-w-7xl px-6 lg:px-10 py-12">
+<div class="flex flex-col gap-8">
+<div class="text-center">
+<h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-2">How TraceFound Works</h2>
+<p class="text-slate-600 dark:text-slate-400">Simple steps to reunite lost items with their owners</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="text-primary size-12 flex items-center justify-center bg-primary/10 rounded-lg font-bold text-xl">1</div>
+<div class="text-primary size-12 flex items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-3xl">edit_note</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold">Report Your Item</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Lost or found something? Fill out a simple form with item details, location, and a photo</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="text-primary size-12 flex items-center justify-center bg-primary/10 rounded-lg font-bold text-xl">2</div>
+<div class="text-primary size-12 flex items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-3xl">search</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold">Browse & Match</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Browse through items or wait for potential matches. Get notified when there's a match</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="text-primary size-12 flex items-center justify-center bg-primary/10 rounded-lg font-bold text-xl">3</div>
+<div class="text-primary size-12 flex items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold">Verify & Claim</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Verify ownership with your claim code and pick up your item safely</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="w-full max-w-7xl px-6 lg:px-10 py-12" id="features">
+<div class="flex flex-col gap-12">
+<div class="flex flex-col gap-4 max-w-2xl mx-auto text-center">
+<h2 class="text-3xl md:text-4xl font-black tracking-tight">Why Choose TraceFound?</h2>
+<p class="text-slate-600 dark:text-slate-400 text-lg">Simple, secure, and effective lost & found management</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+<span class="material-symbols-outlined text-primary text-4xl">speed</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-base">Fast & Easy</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm">Report items in minutes with our simple forms</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+<span class="material-symbols-outlined text-primary text-4xl">image</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-base">Photo Upload</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm">Add photos to help identify items easily</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+<span class="material-symbols-outlined text-primary text-4xl">shield</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-base">AI Protection</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm">AI detects and blocks fake or generated images</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+<span class="material-symbols-outlined text-primary text-4xl">notifications</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-base">Instant Alerts</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm">Get notified when your item is found</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust & Security Section -->
+<section class="w-full max-w-7xl px-6 lg:px-10 py-12" id="security">
+<div class="bg-primary/5 dark:bg-primary/10 rounded-xl p-8 md:p-12 border border-primary/20 flex flex-col items-center text-center gap-6">
+<div class="flex flex-col gap-4 max-w-2xl">
+<div class="size-16 bg-primary/20 rounded-full flex items-center justify-center text-primary mx-auto">
+<span class="material-symbols-outlined text-4xl">verified_user</span>
+</div>
+<h2 class="text-2xl md:text-3xl font-bold tracking-tight">Safe & Secure</h2>
+<p class="text-slate-600 dark:text-slate-400 text-lg">Your data is protected and your items are verified before return. We use AI to detect fake images and ensure authenticity.</p>
+</div>
+<div class="flex gap-4 items-center flex-wrap justify-center">
+<div class="flex flex-col items-center gap-2 p-4">
+<span class="material-symbols-outlined text-3xl text-primary">lock</span>
+<span class="text-sm font-semibold">Encrypted</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4">
+<span class="material-symbols-outlined text-3xl text-primary">psychology</span>
+<span class="text-sm font-semibold">AI Protected</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4">
+<span class="material-symbols-outlined text-3xl text-primary">verified</span>
+<span class="text-sm font-semibold">Verified</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA / Footer Banner -->
+{% if not session.get('user_id') %}
+<footer class="w-full max-w-7xl px-6 lg:px-10 py-16" id="support">
+<div class="flex flex-col items-center text-center gap-10">
+<div class="flex flex-col gap-4">
+<h2 class="text-2xl md:text-4xl font-black tracking-tight">Ready to Get Started?</h2>
+<p class="text-slate-600 dark:text-slate-400 text-base md:text-lg max-w-2xl mx-auto">Report your lost or found items now, or browse existing items to find yours.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="bg-primary hover:bg-primary/90 text-white px-10 py-4 rounded-xl text-lg font-bold transition-all shadow-xl shadow-primary/20" href="/register">
+                        Create Account
+                    </a>
+<a class="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white px-10 py-4 rounded-xl text-lg font-bold transition-all" href="/browse">
+                        Browse Items
+                    </a>
+</div>
+<div class="mt-12 flex flex-col gap-6 w-full border-t border-slate-200 dark:border-slate-800 pt-10">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary rounded-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xs">radar</span>
+</div>
+<span class="font-bold text-sm">TraceFound</span>
+</div>
+<div class="flex gap-8">
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="/security-features">🛡️ Security Features</a>
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="/privacy-policy">Privacy Policy</a>
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="/terms-of-service">Terms of Service</a>
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="/cookies">Cookies</a>
+</div>
+<p class="text-xs text-slate-500">© 2026 ApexWeWorks75. All rights reserved.</p>
+</div>
+</div>
+</div>
+</footer>
+{% endif %}
+</main>
+    <script>
+    </script>
+</body></html>

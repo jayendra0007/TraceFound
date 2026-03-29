@@ -1,0 +1,395 @@
+{% extends "user_base.html" %}
+
+{% block content %}
+<div class="messages-container" style="display: flex; height: calc(100vh - 100px); gap: 1rem;">
+    <!-- Conversations List -->
+    <div class="conversations-sidebar" style="width: 30%; border-right: 1px solid #e0e0e0; overflow-y: auto; padding: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="margin: 0;">Messages</h2>
+            <button class="btn btn-sm btn-primary" onclick="toggleBlockedUsers()">Blocked Users</button>
+        </div>
+        
+        <!-- Search conversations -->
+        <div style="margin-bottom: 1rem;">
+            <input type="text" id="searchConversations" placeholder="Search conversations..." 
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        
+        <!-- Conversations list -->
+        <div id="conversationsList" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            {% if conversations %}
+                {% for conv in conversations %}
+                <div class="conversation-item" onclick="selectConversation({{ conv.other_user_id }}, '{{ conv.other_user_name }}')"
+                     style="padding: 1rem; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; transition: all 0.3s;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.25rem;">
+                        <strong>{{ conv.other_user_name }}</strong>
+                        {% if conv.unread_count > 0 %}
+                        <span class="badge" style="background: #ff6b6b; color: white; padding: 0.25rem 0.5rem; border-radius: 999px; font-size: 0.75rem;">
+                            {{ conv.unread_count }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    <p style="margin: 0; color: #666; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        {{ conv.last_message or 'No messages' }}
+                    </p>
+                    <small style="color: #999;">{{ conv.updated_at }}</small>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div style="text-align: center; color: #999; padding: 2rem;">
+                <p>No conversations yet</p>
+                <p style="font-size: 0.9rem;">Start a conversation by visiting a user's profile or claiming an item</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Message Thread -->
+    <div class="message-thread" style="flex: 1; display: flex; flex-direction: column; padding: 1rem;">
+        <div id="noConversationSelected" style="display: flex; align-items: center; justify-content: center; height: 100%; color: #999;">
+            <div style="text-align: center;">
+                <h3>Select a conversation to start messaging</h3>
+                <p>Your conversations will appear on the left</p>
+            </div>
+        </div>
+        
+        <div id="conversationThread" style="display: none; flex-direction: column; height: 100%;">
+            <!-- Header -->
+            <div style="padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3 id="conversationTitle" style="margin: 0;"></h3>
+                    <small id="userStatus" style="color: #999;"></small>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-sm btn-secondary" onclick="openBlockUserModal()">Block User</button>
+                    <button class="btn btn-sm btn-secondary" onclick="closeConversation()">Close</button>
+                </div>
+            </div>
+            
+            <!-- Messages -->
+            <div id="messagesArea" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding: 1rem; gap: 0.5rem; margin-bottom: 1rem;">
+                <!-- Messages will be inserted here -->
+            </div>
+            
+            <!-- Typing indicator -->
+            <div id="typingIndicator" style="padding: 0.5rem; color: #999; font-size: 0.9rem; display: none; font-style: italic;">
+                <span id="typingUser"></span> is typing...
+            </div>
+            
+            <!-- Message composition -->
+            <div style="display: flex; gap: 0.5rem; align-items: flex-end;">
+                <textarea id="messageInput" placeholder="Type a message..." 
+                          style="flex: 1; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; resize: vertical; max-height: 100px;">
+                </textarea>
+                <button class="btn btn-primary" onclick="sendMessage()" style="align-self: flex-end;">Send</button>
+            </div>
+            
+            <!-- Report message option -->
+            <div style="margin-top: 0.5rem;">
+                <small><a href="#" onclick="reportConversation(event)">Report this conversation</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Block User Modal -->
+<div id="blockUserModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 2rem; border-radius: 8px; max-width: 400px; width: 90%;">
+        <h3>Block User</h3>
+        <p>Are you sure you want to block this user? They won't be able to send you messages.</p>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <button class="btn btn-secondary" style="flex: 1;" onclick="document.getElementById('blockUserModal').style.display='none'">Cancel</button>
+            <button class="btn btn-danger" style="flex: 1;" onclick="confirmBlockUser()">Block</button>
+        </div>
+    </div>
+</div>
+
+<!-- Report Modal -->
+<div id="reportModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 2rem; border-radius: 8px; max-width: 500px; width: 90%;">
+        <h3>Report Conversation</h3>
+        <div style="margin: 1rem 0;">
+            <label>Reason for report:</label>
+            <textarea id="reportReason" placeholder="Please describe why you're reporting this conversation..." 
+                      style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; margin-top: 0.5rem; min-height: 100px;"></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <button class="btn btn-secondary" style="flex: 1;" onclick="document.getElementById('reportModal').style.display='none'">Cancel</button>
+            <button class="btn btn-danger" style="flex: 1;" onclick="submitReport()">Report</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+// Initialize Socket.IO connection
+const socket = io();
+let currentConversationUser = null;
+let currentUserId = {{ session.get('user_id') }};
+
+// Connect to socket
+socket.on('connect', function() {
+    console.log('Connected to messaging server');
+});
+
+// Receive new messages
+socket.on('message_sent', function(data) {
+    if (data.sender_id === currentUserId || data.recipient_id === currentUserId) {
+        addMessageToThread({
+            'sender_id': data.sender_id,
+            'content': data.content,
+            'created_at': data.created_at
+        });
+    }
+});
+
+// Receive typing indicator
+socket.on('user_typing', function(data) {
+    if (data.user_id !== currentUserId) {
+        document.getElementById('typingIndicator').style.display = 'block';
+        document.getElementById('typingUser').textContent = 'User';
+    }
+});
+
+socket.on('user_stopped_typing', function(data) {
+    document.getElementById('typingIndicator').style.display = 'none';
+});
+
+// New message notification from other users
+socket.on('new_message_notification', function(data) {
+    console.log('New message from', data.from_user_id, ':', data.content_preview);
+});
+
+function selectConversation(userId, userName) {
+    currentConversationUser = userId;
+    
+    // Update UI
+    document.getElementById('noConversationSelected').style.display = 'none';
+    document.getElementById('conversationThread').style.display = 'flex';
+    document.getElementById('conversationTitle').textContent = 'Chat with ' + userName;
+    document.getElementById('messagesArea').innerHTML = '';
+    
+    // Join conversation room
+    socket.emit('join_conversation', { 'other_user_id': userId });
+    
+    // Load messages
+    loadMessages(userId);
+}
+
+function loadMessages(userId) {
+    fetch('/messages/conversation/' + userId)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('messagesArea').innerHTML = '';
+                const messages = data.messages.reverse();
+                messages.forEach(msg => {
+                    addMessageToThread(msg);
+                });
+            }
+        });
+}
+
+function addMessageToThread(message) {
+    const messagesArea = document.getElementById('messagesArea');
+    const isOwnMessage = message.sender_id === currentUserId;
+    
+    const msgDiv = document.createElement('div');
+    msgDiv.style.cssText = `
+        display: flex;
+        justify-content: ${isOwnMessage ? 'flex-end' : 'flex-start'};
+        margin: 0.5rem 0;
+    `;
+    
+    const contentDiv = document.createElement('div');
+    contentDiv.style.cssText = `
+        max-width: 70%;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        background: ${isOwnMessage ? '#007bff' : '#e0e0e0'};
+        color: ${isOwnMessage ? 'white' : 'black'};
+        word-wrap: break-word;
+    `;
+    
+    contentDiv.innerHTML = `
+        <p style="margin: 0 0 0.25rem 0;">${escapeHtml(message.content)}</p>
+        <small style="opacity: 0.7;">${new Date(message.created_at).toLocaleTimeString()}</small>
+    `;
+    
+    msgDiv.appendChild(contentDiv);
+    messagesArea.appendChild(msgDiv);
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+}
+
+function sendMessage() {
+    if (!currentConversationUser) {
+        alert('Please select a conversation first');
+        return;
+    }
+    
+    const content = document.getElementById('messageInput').value.trim();
+    if (!content) return;
+    
+    fetch('/messages/send', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            'recipient_id': currentConversationUser,
+            'content': content
+        })
+    }).then(response => response.json())
+      .then(data => {
+        if (data.success) {
+            document.getElementById('messageInput').value = '';
+            
+            // Send via socket
+            socket.emit('send_message', {
+                'recipient_id': currentConversationUser,
+                'content': content
+            });
+        } else {
+            alert(data.error || 'Failed to send message');
+        }
+    });
+}
+
+function openBlockUserModal() {
+    document.getElementById('blockUserModal').style.display = 'flex';
+}
+
+function confirmBlockUser() {
+    fetch('/messages/block/' + currentConversationUser, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({})
+    }).then(response => response.json())
+      .then(data => {
+        if (data.success) {
+            alert('User blocked');
+            document.getElementById('blockUserModal').style.display = 'none';
+            closeConversation();
+        }
+    });
+}
+
+function closeConversation() {
+    currentConversationUser = null;
+    document.getElementById('noConversationSelected').style.display = 'flex';
+    document.getElementById('conversationThread').style.display = 'none';
+    document.getElementById('messageInput').value = '';
+}
+
+function reportConversation(e) {
+    e.preventDefault();
+    document.getElementById('reportModal').style.display = 'flex';
+}
+
+function submitReport() {
+    const reason = document.getElementById('reportReason').value.trim();
+    if (!reason) {
+        alert('Please provide a reason');
+        return;
+    }
+    
+    fetch('/messages/report', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            'message_type': 'direct',
+            'message_id': 1,  // This should be a real message ID
+            'reason': reason
+        })
+    }).then(response => response.json())
+      .then(data => {
+        if (data.success) {
+            alert('Report submitted');
+            document.getElementById('reportModal').style.display = 'none';
+            document.getElementById('reportReason').value = '';
+        }
+    });
+}
+
+function toggleBlockedUsers() {
+    fetch('/messages/blocked')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.blocked_users.length > 0) {
+                let list = 'Blocked Users:\n\n';
+                data.blocked_users.forEach(user => {
+                    list += '• ' + user.name + '\n';
+                });
+                alert(list);
+            } else {
+                alert('No blocked users');
+            }
+        });
+}
+
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+// Typing indicator
+document.getElementById('messageInput').addEventListener('keydown', function(e) {
+    if (currentConversationUser) {
+        socket.emit('typing', { 'recipient_id': currentConversationUser });
+    }
+});
+
+document.getElementById('messageInput').addEventListener('keyup', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    } else if (currentConversationUser && e.code === 'Space') {
+        socket.emit('stop_typing', { 'recipient_id': currentConversationUser });
+    }
+});
+
+// Load conversations on page load
+window.addEventListener('load', function() {
+    fetch('/messages')
+        .then(response => response.text())
+        .then(html => {
+            // Messages are already loaded
+        });
+});
+</script>
+
+<style>
+.conversation-item:hover {
+    background: #f5f5f5;
+    transform: translateX(4px);
+}
+
+.messages-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .messages-container {
+        flex-direction: column;
+    }
+    
+    .conversations-sidebar {
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: 1px solid #e0e0e0 !important;
+        max-height: 200px;
+    }
+}
+</style>
+{% endblock %}

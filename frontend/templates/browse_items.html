@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+{% include "partials/theme_bootstrap.html" %}
+<title>Browse Items - TraceFound</title>
+<link href="/static/css/tailwind.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col">
+
+<!-- Header -->
+<header class="sticky top-0 z-10 flex items-center justify-between bg-white dark:bg-[#1a2c3c] border-b border-slate-200 dark:border-[#2a3f5f] px-6 py-4">
+{% include "partials/logo.html" %}
+<div class="flex items-center gap-4">
+<a href="/dashboard" class="text-sm text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Dashboard</a>
+<a href="/" class="text-sm text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Home</a>
+</div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 px-6 py-8">
+
+<div class="max-w-6xl mx-auto">
+
+<!-- Search & Filter Section -->
+<div class="mb-8">
+<h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-6">Browse Items</h2>
+
+<div class="bg-white dark:bg-[#1a2c3c] border border-slate-200 dark:border-[#2a3f5f] rounded-lg p-6">
+
+<form method="get" action="/browse" class="space-y-4">
+
+<!-- Search Bar -->
+<div class="flex gap-2">
+<input type="text" name="q" value="{{ query }}" placeholder="Search by name, description, or location..." class="flex-1 px-4 py-3 border border-slate-200 dark:border-[#2a3f5f] rounded-lg bg-white dark:bg-[#0f1623] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-0 focus:ring-2 focus:ring-primary/50" />
+<button type="submit" class="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span>Search</span>
+</button>
+</div>
+
+<!-- Filter Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+<!-- Item Type Filter -->
+<div>
+<label class="block text-sm font-semibold text-slate-900 dark:text-white mb-2">Item Type</label>
+<select name="type" class="w-full px-4 py-2 border border-slate-200 dark:border-[#2a3f5f] rounded-lg bg-white dark:bg-[#0f1623] text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50">
+<option value="all" {% if item_type == 'all' %}selected{% endif %}>All Items</option>
+<option value="lost" {% if item_type == 'lost' %}selected{% endif %}>Lost Items</option>
+<option value="found" {% if item_type == 'found' %}selected{% endif %}>Found Items</option>
+</select>
+</div>
+
+<!-- Category Filter -->
+<div>
+<label class="block text-sm font-semibold text-slate-900 dark:text-white mb-2">Category</label>
+<select name="category" class="w-full px-4 py-2 border border-slate-200 dark:border-[#2a3f5f] rounded-lg bg-white dark:bg-[#0f1623] text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50">
+<option value="">All Categories</option>
+{% for cat in categories %}
+<option value="{{ cat }}" {% if category == cat %}selected{% endif %}>{{ cat.title() }}</option>
+{% endfor %}
+</select>
+</div>
+
+<!-- Clear Filters -->
+<div class="flex items-end">
+<a href="/browse" class="w-full px-4 py-2 border border-slate-200 dark:border-[#2a3f5f] text-slate-900 dark:text-white font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-[#0f1623] transition-colors text-center">
+Clear Filters
+</a>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Results Section -->
+<div class="mt-8">
+
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+Results: <span class="text-primary">{{ total_count }}</span> item{{ 's' if total_count != 1 else '' }} found
+</h3>
+</div>
+
+<!-- Items Grid -->
+{% if items %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+{% for item in items %}
+<div class="bg-white dark:bg-[#1a2c3c] border border-slate-200 dark:border-[#2a3f5f] rounded-lg overflow-hidden hover:shadow-lg dark:hover:shadow-lg/20 transition-shadow">
+
+<!-- Item Image -->
+{% if item['image_path'] %}
+<div class="relative h-40 bg-slate-200 dark:bg-[#0f1623] overflow-hidden">
+<img src="/static/uploads/{{ item['image_path'] }}" alt="{{ item['item_name'] }}" class="w-full h-full object-cover" />
+<div class="absolute top-3 right-3">
+<span class="px-2 py-1 rounded-full text-xs font-semibold {% if item['status'] == 'open' %}bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400{% elif item['status'] == 'stored' %}bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400{% endif %}">
+{{ item['status']|upper }}
+</span>
+</div>
+</div>
+{% else %}
+<div class="relative h-40 bg-gradient-to-br from-slate-200 to-slate-300 dark:from-[#0f1623] dark:to-[#1a2c3c] flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-slate-400 dark:text-slate-600">image_not_supported</span>
+<div class="absolute top-3 right-3">
+<span class="px-2 py-1 rounded-full text-xs font-semibold {% if item['status'] == 'open' %}bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400{% elif item['status'] == 'stored' %}bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400{% endif %}">
+{{ item['status']|upper }}
+</span>
+</div>
+</div>
+{% endif %}
+
+<!-- Item Info -->
+<div class="p-4">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1 line-clamp-2">{{ item['item_name'] }}</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2">{{ item['category'].title() }}</p>
+
+<p class="text-sm text-slate-600 dark:text-slate-300 mb-3 line-clamp-2">{{ item['description'] or 'No description' }}</p>
+
+<div class="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>{{ item['location'] }}</span>
+</div>
+
+<!-- Action Button -->
+<a href="/item/{{ item['item_type'] if 'item_type' in item.keys() else 'lost' }}/{{ item['id'] }}" class="w-full px-4 py-2 bg-primary text-white font-semibold rounded-lg hover:opacity-90 transition-opacity text-center text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+View Details
+</a>
+</div>
+{% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if total_pages > 1 %}
+<div class="flex items-center justify-center gap-2 py-8">
+{% if page > 1 %}
+<a href="/browse?q={{ query }}&type={{ item_type }}&category={{ category }}&page=1" class="px-3 py-2 border border-slate-200 dark:border-[#2a3f5f] rounded-lg text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-[#0f1623] transition-colors">First</a>
+<a href="/browse?q={{ query }}&type={{ item_type }}&category={{ category }}&page={{ page - 1 }}" class="px-3 py-2 border border-slate-200 dark:border-[#2a3f5f] rounded-lg text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-[#0f1623] transition-colors">Prev</a>
+{% endif %}
+
+<div class="flex items-center gap-2">
+{% for p in range([1, page - 2]|max, [total_pages + 1, page + 3]|min) %}
+{% if p == page %}
+<span class="px-3 py-2 bg-primary text-white rounded-lg font-semibold">{{ p }}</span>
+{% else %}
+<a href="/browse?q={{ query }}&type={{ item_type }}&category={{ category }}&page={{ p }}" class="px-3 py-2 border border-slate-200 dark:border-[#2a3f5f] rounded-lg text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-[#0f1623] transition-colors">{{ p }}</a>
+{% endif %}
+{% endfor %}
+</div>
+
+{% if page < total_pages %}
+<a href="/browse?q={{ query }}&type={{ item_type }}&category={{ category }}&page={{ page + 1 }}" class="px-3 py-2 border border-slate-200 dark:border-[#2a3f5f] rounded-lg text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-[#0f1623] transition-colors">Next</a>
+<a href="/browse?q={{ query }}&type={{ item_type }}&category={{ category }}&page={{ total_pages }}" class="px-3 py-2 border border-slate-200 dark:border-[#2a3f5f] rounded-lg text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-[#0f1623] transition-colors">Last</a>
+{% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<!-- No Results -->
+<div class="py-16 text-center">
+<span class="material-symbols-outlined text-6xl text-slate-400 dark:text-slate-600 block mb-4">search_off</span>
+<h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-2">No items found</h3>
+<p class="text-slate-600 dark:text-slate-400 mb-6">Try adjusting your search or filters</p>
+<a href="/browse" class="inline-block px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:opacity-90 transition-opacity">Clear Filters</a>
+</div>
+{% endif %}
+
+</div>
+
+</div>
+
+</main>
+
+
+
+</body>
+</html>

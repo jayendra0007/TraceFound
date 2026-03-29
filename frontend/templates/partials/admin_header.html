@@ -1,0 +1,109 @@
+<header class="sticky top-0 z-10 flex items-center justify-between bg-white dark:bg-slate-card border-b border-[#dddbe6] dark:border-slate-border px-4 py-4 lg:px-8" style="pointer-events: auto;">
+<div class="flex items-center gap-8" style="pointer-events: auto;">
+<div class="flex items-center gap-3 lg:hidden" style="pointer-events: auto;">
+<img src="/static/images/tracefound-logo.svg" alt="TraceFound" class="w-9 h-9">
+<span class="text-[#121118] dark:text-white font-display text-base font-semibold">TraceFound</span>
+</div>
+<h2 class="hidden text-[#121118] dark:text-white text-xl font-bold tracking-tight lg:block font-display">{{ page_title }}</h2>
+<label class="hidden flex-col min-w-80 h-10 lg:flex" style="pointer-events: auto;">
+<div class="flex w-full flex-1 items-stretch rounded-xl bg-background-light dark:bg-slate-700 group border border-transparent focus-within:border-primary/30 transition-all" style="pointer-events: auto;">
+<div class="text-[#686189] dark:text-text-muted flex items-center justify-center pl-4 rounded-l-xl" style="pointer-events: auto;">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121118] dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-[#686189] dark:placeholder:text-text-muted px-4 text-sm font-normal" placeholder="Search records, users, or items..." value="" style="pointer-events: auto;"/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-4" style="pointer-events: auto;">
+<div class="flex gap-2" style="pointer-events: auto;">
+<button id="themeToggle" aria-label="Toggle theme" class="flex size-10 items-center justify-center rounded-xl bg-background-light dark:bg-slate-700 text-[#121118] dark:text-white hover:bg-primary/10 dark:hover:bg-slate-600 hover:text-primary dark:hover:text-primary transition-all" style="pointer-events: auto;">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<div class="relative" style="pointer-events: auto;">
+<button id="notifToggle" aria-label="Open notifications" class="relative flex size-10 items-center justify-center rounded-xl bg-background-light dark:bg-slate-700 text-[#121118] dark:text-white hover:bg-primary/10 dark:hover:bg-slate-600 hover:text-primary dark:hover:text-primary transition-all cursor-pointer" style="pointer-events: auto;">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+{% if pending_claims_count is defined and pending_claims_count > 0 %}
+<span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center bg-red-500 text-white text-[10px] font-bold rounded-full px-1 border-2 border-white dark:border-slate-900">{{ pending_claims_count }}</span>
+{% endif %}
+</button>
+<div id="notifDropdown" class="absolute right-0 mt-2 w-72 bg-white dark:bg-slate-800 border border-[#dddbe6] dark:border-slate-border rounded-xl shadow-lg opacity-0 invisible transition-all duration-200 z-50" style="pointer-events: auto;">
+<div class="p-3 border-b border-[#dddbe6] dark:border-slate-border flex items-center justify-between">
+<p class="text-sm font-semibold text-[#121118] dark:text-white">Notifications</p>
+{% if pending_claims_count is defined and pending_claims_count > 0 %}
+<span class="px-2 py-0.5 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold rounded-full">{{ pending_claims_count }} pending</span>
+{% endif %}
+</div>
+<div class="py-2 max-h-64 overflow-y-auto">
+{% if pending_claims_count is defined and pending_claims_count > 0 %}
+<a href="/admin/claims" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-amber-500 text-[20px]">pending_actions</span>
+<div>
+<p class="text-sm font-medium text-[#121118] dark:text-white">{{ pending_claims_count }} claim{{ 's' if pending_claims_count != 1 else '' }} awaiting review</p>
+<p class="text-xs text-[#686189] dark:text-text-muted">Click to review</p>
+</div>
+</a>
+{% else %}
+<div class="px-4 py-6 text-center">
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-3xl block mb-1">notifications_off</span>
+<p class="text-sm text-[#686189] dark:text-text-muted">No new notifications</p>
+</div>
+{% endif %}
+</div>
+</div>
+</div>
+<!-- Profile Dropdown -->
+<div class="relative group" style="pointer-events: auto;">
+<button aria-label="Open profile" class="flex items-center gap-2 px-3 h-10 rounded-xl bg-background-light dark:bg-slate-700 text-[#121118] dark:text-white hover:bg-primary/10 dark:hover:bg-slate-600 hover:text-primary dark:hover:text-primary transition-all" style="pointer-events: auto;">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+<span class="hidden md:block text-sm font-medium">{{ session.user_name or 'Admin' }}</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<!-- Dropdown Menu -->
+<div class="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-card border border-[#dddbe6] dark:border-slate-border rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50" style="pointer-events: auto;">
+<div class="p-3 border-b border-[#dddbe6] dark:border-slate-border" style="pointer-events: auto;">
+<p class="text-sm font-semibold text-[#121118] dark:text-white">{{ session.user_name or 'Admin' }}</p>
+<p class="text-xs text-[#686189] dark:text-text-muted">{{ session.user_role | title }}</p>
+</div>
+<div class="py-2" style="pointer-events: auto;">
+<a href="/admin/dashboard" class="flex items-center gap-3 px-4 py-2 text-sm text-[#121118] dark:text-white hover:bg-background-light dark:hover:bg-slate-700 transition-colors" style="pointer-events: auto;">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+Dashboard
+</a>
+<a href="/" class="flex items-center gap-3 px-4 py-2 text-sm text-[#121118] dark:text-white hover:bg-background-light dark:hover:bg-slate-700 transition-colors" style="pointer-events: auto;">
+<span class="material-symbols-outlined text-[18px]">home</span>
+Home
+</a>
+</div>
+<div class="py-2 border-t border-[#dddbe6] dark:border-slate-border" style="pointer-events: auto;">
+<a href="/admin/logout" class="flex items-center gap-3 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" style="pointer-events: auto;">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+Logout
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<script>
+(function() {
+  const notifToggle = document.getElementById('notifToggle');
+  const notifDropdown = document.getElementById('notifDropdown');
+  if (notifToggle && notifDropdown) {
+    notifToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isHidden = notifDropdown.classList.contains('invisible');
+      if (isHidden) {
+        notifDropdown.classList.remove('opacity-0', 'invisible');
+      } else {
+        notifDropdown.classList.add('opacity-0', 'invisible');
+      }
+    });
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('#notifToggle') && !e.target.closest('#notifDropdown')) {
+        notifDropdown.classList.add('opacity-0', 'invisible');
+      }
+    });
+  }
+})();
+</script>

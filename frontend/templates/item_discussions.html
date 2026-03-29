@@ -1,0 +1,253 @@
+<!-- Item Discussion Component -->
+<!-- Include this in item_detail.html or any page showing item details -->
+
+<div class="item-discussions-section" style="margin-top: 1rem; padding: 2rem; background: #f9f9f9; border-radius: 8px;">
+    <h3>Discussion</h3>
+    
+    {% if session.get('user_id') %}
+    <!-- Add Discussion Form -->
+    <div style="margin-bottom: 2rem; padding: 1rem; background: white; border: 1px solid #ddd; border-radius: 4px;">
+        <h4>Add a comment</h4>
+        <textarea id="discussionInput" placeholder="Share your thoughts about this item..." 
+                  style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; min-height: 100px; resize: vertical;"></textarea>
+        <button class="btn btn-primary" onclick="submitDiscussion('{{ item_type }}', {{ item_id }})" 
+                style="margin-top: 0.5rem;">Post Comment</button>
+    </div>
+    {% else %}
+    <div style="padding: 1rem; background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; margin-bottom: 1rem;">
+        <strong><a href="/login">Log in</a> to leave a comment</strong>
+    </div>
+    {% endif %}
+    
+    <!-- Discussions List -->
+    <div id="discussionsList" style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Discussions will be loaded here -->
+        <div style="text-align: center; color: #999; padding: 2rem;">
+            <p>Loading discussions...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function loadDiscussions(itemType, itemId) {
+    fetch(`/item/${itemType}/${itemId}/discussions`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const discussionsList = document.getElementById('discussionsList');
+                discussionsList.innerHTML = '';
+                
+                if (data.discussions.length === 0) {
+                    discussionsList.innerHTML = '<div style="text-align: center; color: #999; padding: 2rem;"><p>No discussions yet. Be the first to comment!</p></div>';
+                    return;
+                }
+                
+                data.discussions.forEach(discussion => {
+                    const discussionDiv = createDiscussionElement(discussion);
+                    discussionsList.appendChild(discussionDiv);
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Error loading discussions:', error);
+        });
+}
+
+function createDiscussionElement(discussion) {
+    const div = document.createElement('div');
+    div.style.cssText = `
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 1rem;
+        background: white;
+    `;
+    
+    let repliesHtml = '';
+    if (discussion.replies && discussion.replies.length > 0) {
+        repliesHtml = '<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee;">';
+        repliesHtml += '<strong style="display: block; margin-bottom: 0.5rem;">Replies:</strong>';
+        
+        discussion.replies.forEach(reply => {
+            repliesHtml += `
+                <div style="padding: 0.75rem; background: #f5f5f5; border-radius: 4px; margin-bottom: 0.5rem;">
+                    <strong>${escapeHtml(reply.user_name)}</strong>
+                    <small style="color: #999; margin-left: 0.5rem;">${new Date(reply.created_at).toLocaleString()}</small>
+                    <p style="margin: 0.5rem 0 0 0; color: #333;">${escapeHtml(reply.content)}</p>
+                </div>
+            `;
+        });
+        
+        repliesHtml += '</div>';
+    }
+    
+    div.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+            <div>
+                <strong>${escapeHtml(discussion.user_name)}</strong>
+                <small style="color: #999; margin-left: 0.5rem;">${new Date(discussion.created_at).toLocaleString()}</small>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="reportDiscussion(${discussion.id})">Report</button>
+        </div>
+        <p style="margin: 0.5rem 0; color: #333;">${escapeHtml(discussion.content)}</p>
+        <button class="btn btn-sm btn-link" onclick="toggleReplyForm(${discussion.id})">Reply</button>
+        
+        <div id="replyForm_${discussion.id}" style="display: none; margin-top: 0.5rem; padding: 0.75rem; background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
+            <textarea placeholder="Write a reply..." style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; min-height: 60px; resize: vertical;" 
+                      id="replyTextarea_${discussion.id}"></textarea>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <button class="btn btn-sm btn-primary" onclick="submitReply(${discussion.id})">Post Reply</button>
+                <button class="btn btn-sm btn-secondary" onclick="toggleReplyForm(${discussion.id})">Cancel</button>
+            </div>
+        </div>
+        
+        ${repliesHtml}
+    `;
+    
+    return div;
+}
+
+function toggleReplyForm(discussionId) {
+    const form = document.getElementById(`replyForm_${discussionId}`);
+    if (form) {
+        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        if (form.style.display === 'block') {
+            document.getElementById(`replyTextarea_${discussionId}`).focus();
+        }
+    }
+}
+
+function submitDiscussion(itemType, itemId) {
+    const content = document.getElementById('discussionInput').value.trim();
+    
+    if (!content) {
+        alert('Please enter a comment');
+        return;
+    }
+    
+    fetch(`/item/${itemType}/${itemId}/discussion`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 'content': content })
+    }).then(response => response.json())
+      .then(data => {
+        if (data.success) {
+            document.getElementById('discussionInput').value = '';
+            loadDiscussions(itemType, itemId);  // Reload discussions
+        } else {
+            alert(data.error || 'Failed to post comment');
+        }
+    });
+}
+
+function submitReply(discussionId) {
+    const content = document.getElementById(`replyTextarea_${discussionId}`).value.trim();
+    
+    if (!content) {
+        alert('Please enter a reply');
+        return;
+    }
+    
+    fetch(`/discussion/${discussionId}/reply`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 'content': content })
+    }).then(response => response.json())
+      .then(data => {
+        if (data.success) {
+            toggleReplyForm(discussionId);
+            // Reload discussions to show new reply
+            const discussionDiv = document.querySelector(`[data-discussion-id="${discussionId}"]`);
+            if (discussionDiv) {
+                const itemType = discussionDiv.dataset.itemType;
+                const itemId = discussionDiv.dataset.itemId;
+                loadDiscussions(itemType, itemId);
+            }
+        } else {
+            alert(data.error || 'Failed to post reply');
+        }
+    });
+}
+
+function reportDiscussion(discussionId) {
+    const reason = prompt('Why are you reporting this comment?', '');
+    if (!reason) return;
+    
+    fetch('/messages/report', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            'message_type': 'discussion',
+            'message_id': discussionId,
+            'reason': reason
+        })
+    }).then(response => response.json())
+      .then(data => {
+        if (data.success) {
+            alert('Thank you for reporting. Our team will review this soon.');
+        } else {
+            alert('Failed to report comment');
+        }
+    });
+}
+
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+// Load discussions when page loads
+window.addEventListener('load', function() {
+    const discussionsSection = document.querySelector('.item-discussions-section');
+    if (discussionsSection) {
+        // Extract item type and ID from the page (these should be set by the template)
+        const itemType = window.itemType || 'lost';
+        const itemId = window.itemId || 1;
+        loadDiscussions(itemType, itemId);
+    }
+});
+</script>
+
+<style>
+.btn-link {
+    background: none;
+    color: #007bff;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.btn-link:hover {
+    color: #0056b3;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+</style>

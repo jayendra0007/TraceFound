@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manage Items - TraceFound Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f46e5", // Deep indigo primary for Light Mode
+                        "background-light": "#f8fafc", // Off-white background
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-size: 24px; }
+        .soft-shadow { box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900 font-display">
+<div class="flex min-h-screen">
+<aside class="w-64 border-r border-slate-200 flex flex-col justify-between p-4 bg-white">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Corporate logo for TraceFound enterprise tracking" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArUz0VtvTgE4Fuf9cijUFIuIIiY6GjK3mzRLB_1SAESV5pCng8keN9zFS7zGFNcItHMFx4FB3QitbMn-uUQwfztnD6ayy5ZSFIMlzdNNbxY_Fsi3yLv1UjaON-kuBcurGKvL4N9Mln8LZFkzeXa7I_G0KgNJX6Z4cwnJ9TAEHnoLUA-kVeS8SpjjxDPHNWtrswTNsRm3xiAq5CHHWgl2A94nQwschRscTNvv0-LtatrRr3Bl1-Cq_wS7kk59_l9Z3knYh10eU87Uo");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 text-base font-bold leading-normal">TraceFound</h1>
+<p class="text-slate-500 text-xs font-normal leading-normal">Enterprise Admin</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-primary text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-sm font-medium">Inventory</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">share_location</span>
+<p class="text-sm font-medium">Traceability</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">analytics</span>
+<p class="text-sm font-medium">Analytics</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium">Team</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer mt-4 border-t border-slate-100 pt-4 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</div>
+</nav>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
+<span>Support</span>
+</button>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 bg-background-light overflow-y-auto">
+<header class="flex items-center justify-between border-b border-slate-200 px-8 py-3 sticky top-0 bg-white/80 backdrop-blur-md z-10">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-5 text-primary">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 text-lg font-bold">Item Management</h2>
+</div>
+<div class="hidden md:flex flex-col w-64 h-10">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full bg-slate-100 border border-slate-200/50">
+<div class="text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-slate-900 placeholder:text-slate-400 px-4 text-sm" placeholder="Search resources..." value=""/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">chat_bubble</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-slate-900">Alex Riviera</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Ops Director</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User profile avatar of Alex Riviera" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAt-OcHC0CpVWo1B7Gq_Uny-pMDJoSqc2Z6tlzGBbP0E6_Oo6xz-ZHKOO2Vhe8fRbx3quipS0P7GfSB5Uk65zGhAeENsw3oEqBa5SHxX74xIRCfPIgAmKjnDTamgE5z6bD0ZqCBuRXPs9av7TScf9P6vx4NrN6x_h3eC3WvtFMxu7yKxZRzoISNFWZn2rwp5cygBFogQCL6ypKBpSr75u6a7d-SbkE5yzmq6a-WPKCf77Wot7kepnSR_CCHS9Fa7TGUai7cqTxoJz8");'></div>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto w-full space-y-6">
+<div class="flex items-center gap-2 text-sm">
+<a class="text-slate-500 font-medium hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-slate-400">/</span>
+<span class="text-slate-900 font-medium">Inventory</span>
+</div>
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="space-y-1">
+<h1 class="text-slate-900 text-4xl font-black tracking-tight">Manage Items</h1>
+<p class="text-slate-500 text-base">Global tracking and inventory control system</p>
+</div>
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-xl h-12 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined mr-2">add_circle</span>
+<span>Add New Item</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 bg-white soft-shadow">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 text-sm font-medium">Total Items</p>
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+</div>
+<p class="text-slate-900 text-2xl font-bold leading-tight">12,408</p>
+<p class="text-emerald-600 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>+1.2%
+                    </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 bg-white soft-shadow">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 text-sm font-medium">Active Trackers</p>
+<span class="material-symbols-outlined text-primary">sensors</span>
+</div>
+<p class="text-slate-900 text-2xl font-bold leading-tight">8,922</p>
+<p class="text-emerald-600 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>+0.5%
+                    </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 bg-white soft-shadow">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 text-sm font-medium">Alerts</p>
+<span class="material-symbols-outlined text-rose-500">warning</span>
+</div>
+<p class="text-slate-900 text-2xl font-bold leading-tight">14</p>
+<p class="text-rose-500 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span>-4.1%
+                    </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 bg-white soft-shadow">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 text-sm font-medium">In Transit</p>
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<p class="text-slate-900 text-2xl font-bold leading-tight">312</p>
+<p class="text-emerald-600 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>+2.4%
+                    </p>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-slate-200 bg-white soft-shadow">
+<div class="flex flex-wrap items-center gap-2">
+<button class="flex items-center gap-2 px-4 h-10 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-2 px-4 h-10 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">sort</span>
+                        Sort
+                    </button>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 h-10 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<div class="rounded-xl border border-slate-200 bg-white soft-shadow overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 bg-slate-50">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Item ID</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Name</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Location</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Last Update</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-primary font-semibold">#TR-88219</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">laptop_mac</span>
+</div>
+<span class="text-sm font-semibold text-slate-900">MacBook Pro M3</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">San Francisco, CA</td>
+<td class="px-6 py-4 text-sm text-slate-500">2 mins ago</td>
+<td class="px-6 py-4">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-primary font-semibold">#TR-88220</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">smartphone</span>
+</div>
+<span class="text-sm font-semibold text-slate-900">iPhone 15 Pro</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-primary border border-primary/20">
+                                    In Transit
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">Chicago, IL</td>
+<td class="px-6 py-4 text-sm text-slate-500">14 mins ago</td>
+<td class="px-6 py-4">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-primary font-semibold">#TR-88221</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-rose-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-rose-500 text-sm">precision_manufacturing</span>
+</div>
+<span class="text-sm font-semibold text-slate-900">Industrial Controller</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">
+                                    Alert
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">Austin, TX</td>
+<td class="px-6 py-4 text-sm text-slate-500">Just now</td>
+<td class="px-6 py-4">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-t border-slate-200">
+<p class="text-sm text-slate-500">Showing 1-10 of 2,408 items</p>
+<div class="flex gap-2">
+<button class="p-2 border border-slate-200 rounded-lg text-slate-500 hover:bg-white hover:text-primary transition-all disabled:opacity-50 bg-white">
+<span class="material-symbols-outlined" style="font-size: 20px;">chevron_left</span>
+</button>
+<button class="p-2 border border-slate-200 rounded-lg text-slate-500 hover:bg-white hover:text-primary transition-all bg-white">
+<span class="material-symbols-outlined" style="font-size: 20px;">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

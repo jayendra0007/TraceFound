@@ -1,0 +1,40 @@
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Profile dropdown functionality
+            const profileButton = document.querySelector('header .relative.group button[aria-label="Open profile"]');
+            const profileDropdown = document.querySelector('header .relative.group .absolute');
+
+            if (profileButton && profileDropdown) {
+                let isOpen = false;
+
+                profileButton.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    isOpen = !isOpen;
+                    if (isOpen) {
+                        profileDropdown.classList.remove('opacity-0', 'invisible');
+                    } else {
+                        profileDropdown.classList.add('opacity-0', 'invisible');
+                    }
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (isOpen && !profileButton.contains(e.target) && !profileDropdown.contains(e.target)) {
+                        profileDropdown.classList.add('opacity-0', 'invisible');
+                        isOpen = false;
+                    }
+                });
+
+                const profileContainer = profileButton.closest('.relative.group');
+                if (profileContainer) {
+                    profileContainer.addEventListener('mouseenter', () => {
+                        profileDropdown.classList.remove('opacity-0', 'invisible');
+                        isOpen = true;
+                    });
+                    profileContainer.addEventListener('mouseleave', () => {
+                        profileDropdown.classList.add('opacity-0', 'invisible');
+                        isOpen = false;
+                    });
+                }
+            }
+        });
+    </script>

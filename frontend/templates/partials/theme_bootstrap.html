@@ -1,0 +1,241 @@
+<!-- Time-of-Day Adaptive Theme -->
+<link rel="stylesheet" href="/static/css/time_theme.css?v=20260313">
+<script>
+(function () {
+  /* ── Time-period definitions ───────────────────────────── */
+  var THEMES = {
+    night:     { h: [0,  5],  dark: true  },
+    dawn:      { h: [5,  7],  dark: false },
+    sunrise:   { h: [7,  9],  dark: false },
+    morning:   { h: [9,  12], dark: false },
+    noon:      { h: [12, 14], dark: false },
+    afternoon: { h: [14, 17], dark: false },
+    sunset:    { h: [17, 20], dark: true  },
+    evening:   { h: [20, 24], dark: true  }
+  };
+  var LABELS = {
+    night:     { emoji: '', name: 'Night' },
+    dawn:      { emoji: '', name: 'Dawn' },
+    sunrise:   { emoji: '', name: 'Sunrise' },
+    morning:   { emoji: '',  name: 'Morning' },
+    noon:      { emoji: '', name: 'Noon' },
+    afternoon: { emoji: '', name: 'Afternoon' },
+    sunset:    { emoji: '', name: 'Sunset' },
+    evening:   { emoji: '', name: 'Evening' }
+  };
+
+  function getAutoTheme() {
+    var h = new Date().getHours();
+    if (h < 5)  return 'night';
+    if (h < 7)  return 'dawn';
+    if (h < 9)  return 'sunrise';
+    if (h < 12) return 'morning';
+    if (h < 14) return 'noon';
+    if (h < 17) return 'afternoon';
+    if (h < 20) return 'sunset';
+    return 'evening';
+  }
+
+  function applyTheme(name) {
+    var html = document.documentElement;
+    /* Remove all previous theme classes */
+    Object.keys(THEMES).forEach(function(t) { html.classList.remove('theme-' + t); });
+    html.classList.remove('dark', 'light');
+    html.classList.add('theme-' + name);
+    if (THEMES[name] && THEMES[name].dark) { html.classList.add('dark'); }
+  }
+
+  try {
+    var override = localStorage.getItem('tf-theme-override'); /* any theme name | null */
+    var autoTheme = getAutoTheme();
+    var activeTheme = autoTheme;
+
+    /* Override can now be any named theme (night/dawn/sunrise/morning/noon/afternoon/sunset/evening) */
+    if (override && THEMES[override]) { activeTheme = override; }
+
+    applyTheme(activeTheme);
+
+    /* Store globally for DOMContentLoaded badge init */
+    window._tfTheme = activeTheme;
+    window._tfAutoTheme = autoTheme;
+    window._tfOverride = override;
+    window._tfThemeLabels = LABELS;
+    window._tfThemeDefs = THEMES;
+  } catch(e) {
+    document.documentElement.classList.add('theme-morning');
+  }
+})();
+</script>
+<script>
+/* ── Theme picker dropdown — runs after DOM is ready ──────── */
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+
+  var labels  = window._tfThemeLabels || {};
+  var defs    = window._tfThemeDefs   || {};
+  var auto    = window._tfAutoTheme   || 'morning';
+  var current = window._tfTheme       || 'morning';
+  var override = window._tfOverride   || null;
+
+  /* ── Helper: apply a named theme to the page ── */
+  function applyThemeFull(name) {
+    var html = document.documentElement;
+    Object.keys(defs).forEach(function(t) { html.classList.remove('theme-' + t); });
+    html.classList.remove('dark', 'light');
+    html.classList.add('theme-' + name);
+    if (defs[name] && defs[name].dark) { html.classList.add('dark'); }
+    window._tfTheme = name;
+  }
+
+  /* ── Helper: update badge label ── */
+  function updateBadge(themeName, isAuto) {
+    var lbl = isAuto
+      ? { emoji: '🔄', name: 'Auto' }
+      : (labels[themeName] || { emoji: '☀️', name: themeName });
+    btn.innerHTML =
+      '<span class="tf-badge-emoji">' + lbl.emoji + '</span>' +
+      '<span>' + lbl.name + (isAuto ? '' : '') + '</span>';
+  }
+
+  /* ── Style button as time badge ── */
+  btn.className = 'tf-time-badge';
+  updateBadge(current, !override);
+  btn.setAttribute('title', 'Choose theme mode');
+
+  /* ── Build dropdown ── */
+  var menu = document.createElement('div');
+  menu.className = 'tf-theme-menu';
+  menu.setAttribute('role', 'menu');
+
+  /* Auto row */
+  var autoRow = document.createElement('button');
+  autoRow.className = 'tf-theme-option' + (!override ? ' tf-theme-active' : '');
+  autoRow.dataset.mode = 'auto';
+  autoRow.innerHTML = '<span class="tf-opt-emoji">🔄</span><span class="tf-opt-label">Auto (time-based)</span>';
+  menu.appendChild(autoRow);
+
+  /* Divider */
+  var div = document.createElement('div');
+  div.className = 'tf-theme-divider';
+  menu.appendChild(div);
+
+  /* One row per named theme */
+  var ORDER = ['night','dawn','sunrise','morning','noon','afternoon','sunset','evening'];
+  ORDER.forEach(function(name) {
+    var lbl = labels[name] || { emoji: '●', name: name };
+    var row = document.createElement('button');
+    row.className = 'tf-theme-option' + (override === name ? ' tf-theme-active' : '');
+    row.dataset.mode = name;
+    var isDark = defs[name] && defs[name].dark;
+    row.innerHTML =
+      '<span class="tf-opt-emoji">' + lbl.emoji + '</span>' +
+      '<span class="tf-opt-label">' + lbl.name + '</span>' +
+      '<span class="tf-opt-tag ' + (isDark ? 'tf-tag-dark' : 'tf-tag-light') + '">' +
+        (isDark ? 'Dark' : 'Light') +
+      '</span>';
+    menu.appendChild(row);
+  });
+
+  /* ── Append menu to body (portal) to escape header stacking context ── */
+  document.body.appendChild(menu);
+
+  /* ── Position menu below (or above) button, always fully in viewport ── */
+  function positionMenu() {
+    var rect = btn.getBoundingClientRect();
+    var vw   = window.innerWidth;
+    var vh   = window.innerHeight;
+
+    /* Temporarily show off-screen to measure real height */
+    menu.style.top      = '-9999px';
+    menu.style.left     = '-9999px';
+    menu.style.right    = 'auto';
+    menu.style.display  = 'flex';
+    var menuH = menu.offsetHeight;
+    menu.style.display  = '';
+
+    /* Decide: show below or above the button */
+    var spaceBelow = vh - rect.bottom - 8;
+    var top;
+    if (spaceBelow >= menuH || rect.top < menuH) {
+      /* enough room below, OR not enough room above either — go below */
+      top = rect.bottom + 8;
+    } else {
+      /* flip above */
+      top = rect.top - menuH - 8;
+    }
+    /* Clamp so it never exits the viewport */
+    top = Math.max(6, Math.min(top, vh - menuH - 6));
+
+    var rightEdge = Math.max(6, vw - rect.right);
+
+    menu.style.top      = top + 'px';
+    menu.style.right    = rightEdge + 'px';
+    menu.style.left     = 'auto';
+    menu.style.maxHeight = (vh - top - 8) + 'px';
+  }
+
+  function closeMenu() {
+    menuOpen = false;
+    menu.classList.remove('tf-theme-menu-open');
+    menu.scrollTop = 0;
+    if (document.activeElement && menu.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+  }
+
+  /* ── Toggle menu open/close ── */
+  var menuOpen = false;
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      menu.classList.add('tf-theme-menu-open');
+      menu.scrollTop = 0;
+      positionMenu();
+    } else {
+      closeMenu();
+    }
+  });
+
+  /* ── Select a mode ── */
+  menu.addEventListener('click', function (e) {
+    var row = e.target.closest('.tf-theme-option');
+    if (!row) return;
+    var mode = row.dataset.mode;
+
+    menu.querySelectorAll('.tf-theme-option').forEach(function(r) {
+      r.classList.remove('tf-theme-active');
+    });
+    row.classList.add('tf-theme-active');
+
+    if (mode === 'auto') {
+      localStorage.removeItem('tf-theme-override');
+      override = null;
+      applyThemeFull(auto);
+      updateBadge(auto, true);
+    } else {
+      localStorage.setItem('tf-theme-override', mode);
+      override = mode;
+      applyThemeFull(mode);
+      updateBadge(mode, false);
+    }
+
+    if (typeof row.blur === 'function') {
+      row.blur();
+    }
+    closeMenu();
+  });
+
+  /* ── Close menu when clicking outside ── */
+  document.addEventListener('click', function (e) {
+    if (menuOpen && !btn.contains(e.target) && !menu.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  /* ── Reposition on scroll/resize ── */
+  window.addEventListener('scroll', function() { if (menuOpen) positionMenu(); }, true);
+  window.addEventListener('resize', function() { if (menuOpen) positionMenu(); });
+});
+</script>

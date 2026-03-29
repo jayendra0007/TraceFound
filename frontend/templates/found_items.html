@@ -1,0 +1,263 @@
+{% extends "admin_base.html" %}
+{% block content %}
+<div class="space-y-6">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm">
+<a class="text-slate-500 dark:text-[#92adc9] font-medium hover:text-primary" href="/admin/dashboard">Home</a>
+<span class="text-slate-400 dark:text-[#92adc9]">/</span>
+<span class="text-slate-900 dark:text-white font-medium">Inventory</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="space-y-1">
+<h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight">Found Items</h1>
+<p class="text-slate-500 dark:text-[#92adc9] text-base">Items reported as found awaiting owner claims</p>
+</div>
+<a href="/report-found" class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-xl h-12 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined mr-2">add_circle</span>
+<span>Add New Item</span>
+</a>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-[#324d67] bg-white dark:bg-background-dark shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-[#92adc9] text-sm font-medium">Total Found Items</p>
+<span class="material-symbols-outlined text-primary">search</span>
+</div>
+<p class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">{{ stats.total }}</p>
+<p class="text-slate-500 dark:text-[#92adc9] text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">info</span>All reported items
+                        </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-[#324d67] bg-white dark:bg-background-dark shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-[#92adc9] text-sm font-medium">Pending Items</p>
+<span class="material-symbols-outlined text-primary">hourglass_empty</span>
+</div>
+<p class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">{{ stats.pending }}</p>
+<p class="text-slate-500 dark:text-[#92adc9] text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">info</span>Awaiting match
+                        </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-[#324d67] bg-white dark:bg-background-dark shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-[#92adc9] text-sm font-medium">Claim Requests</p>
+<span class="material-symbols-outlined text-[#fa6238]">assignment</span>
+</div>
+<p class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">{{ stats.claims }}</p>
+<p class="text-slate-500 dark:text-[#92adc9] text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">info</span>Needs review
+                        </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-[#324d67] bg-white dark:bg-background-dark shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-[#92adc9] text-sm font-medium">Matched/Claimed</p>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<p class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">{{ stats.claimed }}</p>
+<p class="text-slate-500 dark:text-[#92adc9] text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">info</span>Successfully matched
+                        </p>
+</div>
+</div>
+<!-- Toolbar / Filter Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-slate-200 dark:border-[#324d67] bg-white dark:bg-[#1a2632]">
+<form method="GET" action="/admin/found-items" class="flex flex-wrap items-center gap-2">
+<!-- Search -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input id="adminSearch" type="text" name="q" value="{{ q or '' }}" placeholder="Search items..." oninput="searchTable(this.value)"
+class="pl-10 pr-4 h-10 border border-slate-200 dark:border-[#324d67] rounded-lg text-sm bg-white dark:bg-[#0f1623] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-0 focus:ring-2 focus:ring-primary/50 w-48"/>
+</div>
+<!-- Category Filter -->
+<select name="category" onchange="this.form.submit()" class="h-10 px-3 border border-slate-200 dark:border-[#324d67] rounded-lg text-sm bg-white dark:bg-[#0f1623] text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50">
+<option value="">All Categories</option>
+{% for cat in categories %}
+<option value="{{ cat }}" {% if category_filter == cat %}selected{% endif %}>{{ cat.title() }}</option>
+{% endfor %}
+</select>
+<!-- Status Filter -->
+<select name="status" onchange="this.form.submit()" class="h-10 px-3 border border-slate-200 dark:border-[#324d67] rounded-lg text-sm bg-white dark:bg-[#0f1623] text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50">
+<option value="">All Statuses</option>
+{% for st in statuses %}
+<option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st.title() }}</option>
+{% endfor %}
+</select>
+<button type="submit" class="flex items-center gap-2 px-4 h-10 bg-primary text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg">search</span>Search
+</button>
+{% if q or category_filter or status_filter %}
+<a href="/admin/found-items" class="flex items-center gap-2 px-4 h-10 border border-slate-200 dark:border-[#324d67] rounded-lg text-sm font-medium text-slate-600 dark:text-white hover:bg-slate-50 dark:hover:bg-[#233648]">
+<span class="material-symbols-outlined text-lg">close</span>Clear
+</a>
+{% endif %}
+</form>
+<div class="flex gap-2">
+<a href="{{ url_for('admin_export', dataset='found-items') }}" class="flex items-center gap-2 px-4 h-10 border border-slate-200 dark:border-[#324d67] rounded-lg text-sm font-medium text-slate-600 dark:text-white hover:bg-slate-50 dark:hover:bg-[#233648]">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Export
+                        </a>
+</div>
+</div>
+<!-- Table Container -->
+<div class="rounded-xl border border-slate-200 dark:border-[#324d67] bg-white dark:bg-[#1a2632] overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-[#324d67] bg-slate-50/50 dark:bg-[#1c2a38]">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#92adc9]">Item ID</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#92adc9]">Name</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#92adc9]">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#92adc9]">Location</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#92adc9]">Last Update</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#92adc9]">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-[#324d67]">
+{% if items %}
+{% for item in items %}
+<tr class="hover:bg-slate-50 dark:hover:bg-[#233648] transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-primary">#FI-{{ item.id }}</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-[#324d67] flex items-center justify-center">
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+</div>
+<span class="text-sm font-semibold dark:text-white">{{ item.item_name }}</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/50">
+{{ item.status.upper() }}
+</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#92adc9]">{{ item.location }}</td>
+<td class="px-6 py-4 text-sm text-slate-500 dark:text-[#92adc9]">{{ item.reported_at[:10] }}</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<a href="/browse?type=found&q={{ item.item_name }}" class="text-slate-400 hover:text-primary dark:text-[#92adc9] dark:hover:text-white" title="View item">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+<div class="relative inline-block">
+<button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-slate-400 hover:text-primary dark:text-[#92adc9] dark:hover:text-white cursor-pointer" title="Change status">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</button>
+<div class="hidden absolute right-0 z-50 w-36 rounded-lg border border-slate-200 dark:border-[#324d67] bg-white dark:bg-[#1a2632] shadow-xl py-1">
+{% for st in ['stored','pending','matched','claimed','returned','closed'] %}
+<form method="POST" action="/admin/found-items/{{ item.id }}/status" class="block">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+<input type="hidden" name="status" value="{{ st }}">
+<button type="submit" class="w-full text-left px-3 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-[#233648] {{ 'font-bold text-primary' if item.status == st else 'text-slate-600 dark:text-white' }} cursor-pointer">{{ st|upper }}</button>
+</form>
+{% endfor %}
+</div>
+</div>
+<form method="POST" action="/admin/found-items/{{ item.id }}/delete" class="inline" onsubmit="return confirm('Delete this item permanently?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+<button type="submit" class="text-slate-400 hover:text-red-500 dark:text-[#92adc9] dark:hover:text-red-400 cursor-pointer" title="Delete item">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</form>
+</div>
+</td>
+</tr>
+{% endfor %}
+{% else %}
+<tr>
+<td colspan="6" class="px-6 py-8 text-center text-slate-500 dark:text-[#92adc9]">
+<span class="material-symbols-outlined block text-4xl mb-2">inbox</span>
+<p class="font-medium">No found items reported yet</p>
+</td>
+</tr>
+{% endif %}
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50/50 dark:bg-[#1c2a38] border-t border-slate-200 dark:border-[#324d67]">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+        <p class="text-sm text-slate-500 dark:text-[#92adc9]">
+            Page {{ page }} of {{ total_pages }} ({{ total_count }} items total)
+        </p>
+        
+        <nav class="flex items-center gap-1">
+            <!-- First Page -->
+            {% if page > 1 %}
+                <a href="?page=1" class="px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-[#324d67] text-slate-600 dark:text-[#92adc9] hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors" title="First page">
+                    <span class="material-symbols-outlined text-[18px]">first_page</span>
+                </a>
+            {% endif %}
+            
+            <!-- Previous Page -->
+            {% if page > 1 %}
+                <a href="?page={{ page - 1 }}" class="px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-[#324d67] text-slate-600 dark:text-[#92adc9] hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors" title="Previous page">
+                    <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </a>
+            {% endif %}
+            
+            <!-- Page Numbers -->
+            {% for p in range(max(1, page - 2), min(total_pages + 1, page + 3)) %}
+                {% if p == page %}
+                    <span class="px-3 py-2 rounded-lg text-sm font-bold bg-primary text-white">{{ p }}</span>
+                {% else %}
+                    <a href="?page={{ p }}" class="px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-[#324d67] text-slate-600 dark:text-[#92adc9] hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+            
+            <!-- Next Page -->
+            {% if page < total_pages %}
+                <a href="?page={{ page + 1 }}" class="px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-[#324d67] text-slate-600 dark:text-[#92adc9] hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors" title="Next page">
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </a>
+            {% endif %}
+            
+            <!-- Last Page -->
+            {% if page < total_pages %}
+                <a href="?page={{ total_pages }}" class="px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-[#324d67] text-slate-600 dark:text-[#92adc9] hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors" title="Last page">
+                    <span class="material-symbols-outlined text-[18px]">last_page</span>
+                </a>
+            {% endif %}
+        </nav>
+    </div>
+</div>
+</div>
+</div>
+<script>
+function filterTable(status) {
+  const rows = document.querySelectorAll('tbody tr');
+  rows.forEach(row => {
+    if (status === 'all') { row.style.display = ''; return; }
+    const statusCell = row.querySelector('td:nth-child(3) span');
+    if (statusCell) {
+      row.style.display = statusCell.textContent.trim().toLowerCase() === status ? '' : 'none';
+    }
+  });
+  document.getElementById('filterDropdown').classList.add('hidden');
+}
+function sortTable(colIdx, reverse) {
+  const tbody = document.querySelector('tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  rows.sort((a, b) => {
+    const aText = (a.children[colIdx]?.textContent || '').trim();
+    const bText = (b.children[colIdx]?.textContent || '').trim();
+    return reverse ? bText.localeCompare(aText) : aText.localeCompare(bText);
+  });
+  rows.forEach(row => tbody.appendChild(row));
+  document.getElementById('sortDropdown').classList.add('hidden');
+}
+function searchTable(query) {
+  const rows = document.querySelectorAll('tbody tr');
+  const q = query.toLowerCase();
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#filterDropdown') && !e.target.closest('[onclick*="filterDropdown"]')) {
+    document.getElementById('filterDropdown')?.classList.add('hidden');
+  }
+  if (!e.target.closest('#sortDropdown') && !e.target.closest('[onclick*="sortDropdown"]')) {
+    document.getElementById('sortDropdown')?.classList.add('hidden');
+  }
+});
+</script>
+{% endblock %}

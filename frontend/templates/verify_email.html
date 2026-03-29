@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    {% include "partials/theme_bootstrap.html" %}
+    <title>Email Verification - TraceFound</title>
+    <link href="/static/css/tailwind.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+
+<!-- Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+        {% include "partials/logo.html" %}
+        <button id="themeToggle" class="hidden sm:flex size-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900 text-slate-700 dark:text-white hover:text-primary transition-colors" type="button">
+            <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+    </div>
+</header>
+
+<main class="flex flex-col items-center justify-center min-h-screen px-6 py-12">
+    <div class="w-full max-w-md">
+        
+        {% if success %}
+        <!-- Success State -->
+        <div class="text-center mb-8">
+            <div class="size-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-5xl text-green-600">check_circle</span>
+            </div>
+            <h1 class="text-3xl font-bold mb-2 text-green-600 dark:text-green-400">Email Verified!</h1>
+            <p class="text-slate-600 dark:text-slate-400 mb-6">
+                {{ message }}
+            </p>
+            
+            <div class="space-y-3">
+                <a href="{{ url_for('user_login') }}" class="block w-full py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-all">
+                    Go to Login
+                </a>
+                <a href="{{ url_for('index') }}" class="block w-full py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-white font-bold rounded-lg transition-all">
+                    Back to Home
+                </a>
+            </div>
+        </div>
+        
+        {% elif error %}
+        <!-- Error State -->
+        <div class="text-center mb-8">
+            <div class="size-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-5xl text-red-600">error</span>
+            </div>
+            <h1 class="text-3xl font-bold mb-2 text-red-600 dark:text-red-400">Verification Failed</h1>
+            <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                {{ error }}
+            </p>
+            
+            <div class="space-y-3">
+                <a href="{{ url_for('user_register') }}" class="block w-full py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-all">
+                    Back to Registration
+                </a>
+                <a href="{{ url_for('index') }}" class="block w-full py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-white font-bold rounded-lg transition-all">
+                    Back to Home
+                </a>
+            </div>
+        </div>
+        
+        {% else %}
+        <!-- Loading State -->
+        <div class="text-center mb-8">
+            <div class="size-20 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-5xl text-blue-600 animate-spin">hourglass_empty</span>
+            </div>
+            <h1 class="text-3xl font-bold mb-2">Verifying Email</h1>
+            <p class="text-slate-600 dark:text-slate-400">
+                Please wait while we verify your email address...
+            </p>
+        </div>
+        
+        {% endif %}
+        
+        <!-- Footer -->
+        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                TraceFound © 2024. All rights reserved.
+            </p>
+        </div>
+    </div>
+</main>
+
+<!-- Theme Toggle Script -->
+<script>
+    document.getElementById('themeToggle')?.addEventListener('click', () => {
+        const html = document.documentElement;
+        html.classList.toggle('dark');
+        localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+    
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard - TraceFound</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3713ec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#131022",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "system-ui", "sans-serif"],
+              "body": ["Manrope", "system-ui", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: #3713ec;
+            color: white !important;
+        }
+        .dashboard-shell {
+          background-image:
+            radial-gradient(1200px 600px at 10% -10%, rgba(55, 19, 236, 0.08), transparent 60%),
+            radial-gradient(900px 400px at 100% 10%, rgba(13, 148, 136, 0.08), transparent 55%);
+        }
+        .glass-panel {
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.75));
+          backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+    <body class="bg-background-light dark:bg-background-dark font-body text-[#121118]">
+    <div class="dashboard-shell flex min-h-screen overflow-hidden">
+    <aside class="hidden w-72 flex-col bg-white border-r border-[#dddbe6] h-full overflow-y-auto lg:flex">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-10">
+<div class="bg-primary size-10 rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined">view_object_track</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[#121118] text-lg font-bold leading-tight">TraceFound</h1>
+<p class="text-[#686189] text-xs font-medium uppercase tracking-wider">Enterprise Admin</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#686189] hover:bg-background-light transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-sm font-medium">Lost Items</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#686189] hover:bg-background-light transition-colors" href="#">
+<span class="material-symbols-outlined">search_check</span>
+<p class="text-sm font-medium">Found Items</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#686189] hover:bg-background-light transition-colors" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<p class="text-sm font-medium">Claim Requests</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#686189] hover:bg-background-light transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium">User Management</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#686189] hover:bg-background-light transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<p class="text-sm font-medium">Reports &amp; Logs</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#686189] hover:bg-background-light transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium">System Settings</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-[#dddbe6]">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Professional portrait of a male system administrator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAK7jFgRQUFj433Sf5R79dM9T11227h1k6UbnXVm0UzQ4H0eg52feXAobGkDGhAW9l1hjLVclvjLKCuW4gYn52mbjYfKKdefmtkcpDLgC-h07wvl68PL357LqCKhjnKnZ4k6LNW5Wc20nQuGNpojL6wac2ANWw1vDlQqQ83mKxhY6t1HL3o0blvAOCYnzY1WoSCjx-3THMHbiEdSIpmScF-tElZk28OMPAkGtA1buv6VSvoPjYTykgfF4E1Wdy4qvOhGrjdQ56qMYE");'></div>
+<div class="flex flex-col">
+<p class="text-[#121118] text-sm font-semibold">Jayendra K Chauhan</p>
+<p class="text-[#686189] text-xs">Enterprise Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-y-auto bg-background-light">
+<header class="sticky top-0 z-10 flex items-center justify-between bg-white border-b border-[#dddbe6] px-4 py-4 lg:px-8">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 lg:hidden">
+<div class="bg-primary size-9 rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[18px]">view_object_track</span>
+</div>
+<span class="text-[#121118] font-display text-base font-semibold">TraceFound</span>
+</div>
+<h2 class="hidden text-[#121118] text-xl font-bold tracking-tight lg:block font-display">Admin Dashboard</h2>
+<label class="hidden flex-col min-w-80 h-10 lg:flex">
+<div class="flex w-full flex-1 items-stretch rounded-xl bg-background-light group border border-transparent focus-within:border-primary/30 transition-all">
+<div class="text-[#686189] flex items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121118] focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-[#686189] px-4 text-sm font-normal" placeholder="Search records, users, or items..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button aria-label="Open notifications" class="relative flex size-10 items-center justify-center rounded-xl bg-background-light text-[#121118] hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button aria-label="Open profile" class="flex size-10 items-center justify-center rounded-xl bg-background-light text-[#121118] hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<div class="p-4 space-y-8 max-w-[1400px] mx-auto w-full lg:p-8">
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 glass-panel rounded-2xl border border-[#dddbe6] p-6 shadow-sm">
+<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+<div>
+<p class="text-xs uppercase tracking-[0.2em] text-[#686189] font-semibold">Today Overview</p>
+<h3 class="text-2xl font-display font-bold text-[#121118] mt-2">TraceFound Operations Pulse</h3>
+<p class="text-sm text-[#686189] mt-2">Monitor critical flows, verify claims faster, and keep the campus safe.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors">Review Claims</button>
+<button class="px-4 py-2 rounded-xl border border-[#dddbe6] text-sm font-semibold text-[#121118] hover:bg-background-light transition-colors">Export Report</button>
+<button class="px-4 py-2 rounded-xl border border-[#dddbe6] text-sm font-semibold text-[#121118] hover:bg-background-light transition-colors">Broadcast Alert</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+<div class="p-4 rounded-xl bg-white border border-[#eeeaf7]">
+<p class="text-xs font-semibold text-[#686189] uppercase tracking-wider">Active Locations</p>
+<p class="text-xl font-bold text-[#121118] mt-2">18 Campuses</p>
+<p class="text-xs text-[#686189] mt-1">3 new onboarded this week</p>
+</div>
+<div class="p-4 rounded-xl bg-white border border-[#eeeaf7]">
+<p class="text-xs font-semibold text-[#686189] uppercase tracking-wider">High Priority</p>
+<p class="text-xl font-bold text-[#121118] mt-2">7 Alerts</p>
+<p class="text-xs text-[#686189] mt-1">Pending admin action</p>
+</div>
+<div class="p-4 rounded-xl bg-white border border-[#eeeaf7]">
+<p class="text-xs font-semibold text-[#686189] uppercase tracking-wider">Avg Resolve Time</p>
+<p class="text-xl font-bold text-[#121118] mt-2">4h 12m</p>
+<p class="text-xs text-[#686189] mt-1">12% faster than last week</p>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl border border-[#dddbe6] p-6 shadow-sm">
+<h3 class="text-lg font-display font-bold text-[#121118]">Priority Alerts</h3>
+<div class="mt-5 space-y-4">
+<div class="flex items-start justify-between rounded-xl border border-[#f1e7e2] bg-[#fff7f2] p-4">
+<div>
+<p class="text-sm font-semibold text-[#b33a00]">Possible duplicate claims</p>
+<p class="text-xs text-[#686189] mt-1">3 claims share identical serial numbers.</p>
+</div>
+<button class="text-xs font-bold text-[#b33a00]">Review</button>
+</div>
+<div class="flex items-start justify-between rounded-xl border border-[#e6eef7] bg-[#f6faff] p-4">
+<div>
+<p class="text-sm font-semibold text-primary">Verification backlog rising</p>
+<p class="text-xs text-[#686189] mt-1">Queue nearing 24-hour SLA.</p>
+</div>
+<button class="text-xs font-bold text-primary">Assign</button>
+</div>
+<div class="flex items-start justify-between rounded-xl border border-[#e7f3ee] bg-[#f3fbf7] p-4">
+<div>
+<p class="text-sm font-semibold text-[#078843]">Matching engine stable</p>
+<p class="text-xs text-[#686189] mt-1">No incidents in the last 72 hours.</p>
+</div>
+<button class="text-xs font-bold text-[#078843]">View</button>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white p-6 rounded-xl border border-[#dddbe6] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-red-50 text-red-600 rounded-lg">
+<span class="material-symbols-outlined">search_off</span>
+</div>
+<span class="bg-green-100 text-[#078843] text-xs font-bold px-2 py-1 rounded-full">+12 New</span>
+</div>
+<p class="text-[#686189] text-sm font-medium">Total Lost Items</p>
+<p class="text-[#121118] text-3xl font-bold mt-1">2,840</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-[#dddbe6] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+<span class="bg-green-100 text-[#078843] text-xs font-bold px-2 py-1 rounded-full">+8 New</span>
+</div>
+<p class="text-[#686189] text-sm font-medium">Total Found Items</p>
+<p class="text-[#121118] text-3xl font-bold mt-1">1,920</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-[#dddbe6] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-amber-50 text-amber-600 rounded-lg">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="bg-green-100 text-[#078843] text-xs font-bold px-2 py-1 rounded-full">+5 New</span>
+</div>
+<p class="text-[#686189] text-sm font-medium">Active Claim Requests</p>
+<p class="text-[#121118] text-3xl font-bold mt-1">145</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-[#dddbe6] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-green-50 text-[#078843] rounded-lg">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="bg-green-100 text-[#078843] text-xs font-bold px-2 py-1 rounded-full">+15 New</span>
+</div>
+<p class="text-[#686189] text-sm font-medium">Successfully Returned</p>
+<p class="text-[#121118] text-3xl font-bold mt-1">1,250</p>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-[#dddbe6] shadow-sm overflow-hidden">
+<div class="p-6 border-b border-[#dddbe6] flex items-center justify-between">
+<h3 class="text-[#121118] text-lg font-bold">System Status</h3>
+<div class="flex items-center gap-2">
+<span class="size-2 bg-green-500 rounded-full"></span>
+<span class="text-sm font-medium text-[#078843]">All systems operational</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#dddbe6]">
+<div class="p-6 flex flex-col gap-1">
+<p class="text-[#686189] text-sm font-medium">Matching Engine Status</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-green-500 text-sm">bolt</span>
+<p class="text-[#121118] text-base font-semibold">Active</p>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-1">
+<p class="text-[#686189] text-sm font-medium">Pending Verifications</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-amber-500 text-sm">hourglass_empty</span>
+<p class="text-[#121118] text-base font-semibold">24 Items</p>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-1">
+<p class="text-[#686189] text-sm font-medium">Suspicious Reports Flagged</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-red-500 text-sm">warning</span>
+<p class="text-[#121118] text-base font-semibold">3 Flagged</p>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-1">
+<p class="text-[#686189] text-sm font-medium">System Health</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-primary text-sm">monitoring</span>
+<p class="text-[#121118] text-base font-semibold">99.9% Optimal</p>
+</div>
+</div>
+</div>
+</div>
+<section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<div class="xl:col-span-2 bg-white rounded-2xl border border-[#dddbe6] shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-[#121118] text-lg font-display font-bold">Pending Claims Review</h3>
+<p class="text-xs text-[#686189] mt-1">Highest risk items requiring manual verification.</p>
+</div>
+<button class="text-primary text-sm font-bold hover:underline">Open Queue</button>
+</div>
+<div class="overflow-x-auto">
+<table class="min-w-full text-sm">
+<thead>
+<tr class="text-left text-[#686189] border-b border-[#eeeaf7]">
+<th class="py-3 pr-4 font-semibold">Claim ID</th>
+<th class="py-3 pr-4 font-semibold">Item</th>
+<th class="py-3 pr-4 font-semibold">Reporter</th>
+<th class="py-3 pr-4 font-semibold">Risk</th>
+<th class="py-3 pr-4 font-semibold">Status</th>
+<th class="py-3 font-semibold">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-[#f0edf7]">
+<td class="py-4 pr-4 font-semibold text-[#121118]">CLM-1092</td>
+<td class="py-4 pr-4">MacBook Pro M2</td>
+<td class="py-4 pr-4">Raj Malhotra</td>
+<td class="py-4 pr-4"><span class="px-2 py-1 rounded-full bg-red-100 text-red-600 text-xs font-bold">High</span></td>
+<td class="py-4 pr-4"><span class="px-2 py-1 rounded-full bg-amber-100 text-amber-600 text-xs font-bold">Awaiting Docs</span></td>
+<td class="py-4">
+<button class="text-primary text-xs font-bold">Review</button>
+</td>
+</tr>
+<tr class="border-b border-[#f0edf7]">
+<td class="py-4 pr-4 font-semibold text-[#121118]">CLM-1087</td>
+<td class="py-4 pr-4">Blue Backpack</td>
+<td class="py-4 pr-4">Priya Sharma</td>
+<td class="py-4 pr-4"><span class="px-2 py-1 rounded-full bg-amber-100 text-amber-600 text-xs font-bold">Medium</span></td>
+<td class="py-4 pr-4"><span class="px-2 py-1 rounded-full bg-green-100 text-[#078843] text-xs font-bold">Ready</span></td>
+<td class="py-4">
+<button class="text-primary text-xs font-bold">Approve</button>
+</td>
+</tr>
+<tr>
+<td class="py-4 pr-4 font-semibold text-[#121118]">CLM-1079</td>
+<td class="py-4 pr-4">Samsung Galaxy S22</td>
+<td class="py-4 pr-4">Kavya Patel</td>
+<td class="py-4 pr-4"><span class="px-2 py-1 rounded-full bg-blue-100 text-blue-600 text-xs font-bold">Low</span></td>
+<td class="py-4 pr-4"><span class="px-2 py-1 rounded-full bg-[#ede9fe] text-[#5b21b6] text-xs font-bold">Scheduled</span></td>
+<td class="py-4">
+<button class="text-primary text-xs font-bold">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white rounded-2xl border border-[#dddbe6] shadow-sm p-6">
+<h3 class="text-[#121118] text-lg font-display font-bold">Top Recovery Zones</h3>
+<div class="space-y-4 mt-6">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-semibold">Central Library</p>
+<p class="text-xs text-[#686189]">112 matched items</p>
+</div>
+<span class="text-xs font-bold text-primary">+12%</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-semibold">North Cafeteria</p>
+<p class="text-xs text-[#686189]">87 matched items</p>
+</div>
+<span class="text-xs font-bold text-amber-600">+6%</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-semibold">Sports Complex</p>
+<p class="text-xs text-[#686189]">64 matched items</p>
+</div>
+<span class="text-xs font-bold text-[#078843]">+18%</span>
+</div>
+<div class="mt-6 p-4 rounded-xl bg-background-light border border-[#eeeaf7]">
+<p class="text-xs uppercase tracking-[0.2em] text-[#686189]">Active Patrols</p>
+<p class="text-xl font-bold text-[#121118] mt-2">5 Teams</p>
+<p class="text-xs text-[#686189] mt-1">Next rotation in 32 minutes</p>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<div class="xl:col-span-2 bg-white rounded-xl border border-[#dddbe6] shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-[#121118] text-lg font-bold">Recent Matching Activity</h3>
+<button class="text-primary text-sm font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-background-light rounded-xl border border-[#dddbe6]/50">
+<div class="flex items-center gap-4">
+<div class="size-10 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">laptop</span>
+</div>
+<div>
+<p class="text-[#121118] text-sm font-semibold">MacBook Pro M2 Found</p>
+<p class="text-[#686189] text-xs">Matching with Report #4421 - 85% confidence</p>
+</div>
+</div>
+<div class="text-right">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold uppercase tracking-wider">Verifying</span>
+<p class="text-[#686189] text-[10px] mt-1">2 mins ago</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-background-light rounded-xl border border-[#dddbe6]/50">
+<div class="flex items-center gap-4">
+<div class="size-10 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">wallet</span>
+</div>
+<div>
+<p class="text-[#121118] text-sm font-semibold">Leather Wallet Returned</p>
+<p class="text-[#686189] text-xs">Match #3301 validated successfully</p>
+</div>
+</div>
+<div class="text-right">
+<span class="px-3 py-1 bg-green-100 text-[#078843] rounded-full text-xs font-bold uppercase tracking-wider">Completed</span>
+<p class="text-[#686189] text-[10px] mt-1">15 mins ago</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-background-light rounded-xl border border-[#dddbe6]/50">
+<div class="flex items-center gap-4">
+<div class="size-10 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">key</span>
+</div>
+<div>
+<p class="text-[#121118] text-sm font-semibold">BMW Key Fob Matching</p>
+<p class="text-[#686189] text-xs">Awaiting user confirmation</p>
+</div>
+</div>
+<div class="text-right">
+<span class="px-3 py-1 bg-amber-100 text-amber-600 rounded-full text-xs font-bold uppercase tracking-wider">Pending</span>
+<p class="text-[#686189] text-[10px] mt-1">1 hour ago</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-[#dddbe6] shadow-sm p-6">
+<h3 class="text-[#121118] text-lg font-bold mb-6">User Reach</h3>
+<div class="space-y-6">
+<div class="relative pt-1">
+<div class="flex mb-2 items-center justify-between">
+<div>
+<span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-primary bg-primary/10">Verification Rate</span>
+</div>
+<div class="text-right">
+<span class="text-xs font-semibold inline-block text-primary">94%</span>
+</div>
+</div>
+<div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-primary/10">
+<div class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-primary" style="width:94%"></div>
+</div>
+</div>
+<div class="relative pt-1">
+<div class="flex mb-2 items-center justify-between">
+<div>
+<span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-[#078843] bg-green-100">Success Rate</span>
+</div>
+<div class="text-right">
+<span class="text-xs font-semibold inline-block text-[#078843]">82%</span>
+</div>
+</div>
+<div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-green-100">
+<div class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-green-500" style="width:82%"></div>
+</div>
+</div>
+<div class="p-4 bg-primary rounded-xl text-white">
+<p class="text-xs font-medium opacity-80 mb-1">Total Active Users</p>
+<p class="text-2xl font-bold">12,482</p>
+<div class="mt-4 flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-primary bg-cover" data-alt="Avatar of active user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLrJfcBUpKEjnsEfedexwP0hCZbocq_nT45LAZTi8SZtWx9N_OgHa6nxBfFgSoaoSfCQWSJ5ib7i_MTH14yyVwSkhu2mO74n3Jgu56UvBOfbCT7hOlUb0QVLIxCaejA2ne9u4KRkhuDik_XilnhcF3KIVuy1l5J8cIRWCsInXbL0Cg77jvIdgbftPfc9TjCeb08TfmaD5T-hP2vZm3byNg-vKoGvRDF2PVutn9DyL23aAAEQRG-cONrk8c1wLggqFEhUtcUpvrrw4");'></div>
+<div class="size-8 rounded-full border-2 border-primary bg-cover" data-alt="Avatar of active user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpg5ePph5U3_JmchfGFxK4KMfSzeVeUbPcPrCRDRT4-JYpqiFywD24y62z4WJ62avJ_vPlDhUFPsJuXtCEpZbKDuuNWSBzfMFGbCHkf08i_db4sNZEE_apVSyYvvtGZQ3IVr5qr3xjS-PVLUtOGSBezCDU2m6xli8YPFvexqXUelXyisC-WSx0SWCGwbEq8i69GeR2DYSZKxZL8kQiO3iqe8Pr3OxizUeSMaxbB_QXeQJ1G9Q-F9egYg44fs4G_-Dsuw-jcW4KBbc");'></div>
+<div class="size-8 rounded-full border-2 border-primary bg-cover" data-alt="Avatar of active user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBeGet4D7oSSftDzK1TfgBv0IjGltAJE6A3TygLwayLQZcWPhxv03pGTTrW7GGbN_vdREi32cZxpmmjSSAdGV3LjsyHYJAi1jsVQT-6V_FLlnguPTAXjkpG1_uhzPdmUg1FTRKRCRKT9hZ9_Ih63FjtiG47tKghrCHe3s8D-XMb0wqjXHdk8ibITofaqKcytPuxkDkxFFxYVLINmYDxGp7tbcxCXtt26dp_9ZQYayAl5y1z8EwhOT43xpLAVueoSDCQrj3PA2vkhNQ");'></div>
+<div class="size-8 rounded-full border-2 border-primary bg-slate-200 flex items-center justify-center text-[10px] text-primary font-bold">+241</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

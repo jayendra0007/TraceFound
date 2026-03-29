@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TraceFound Landing Page (Light Mode)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1E3A8A", // Deep indigo/navy blue for light mode
+                        "background-light": "#F8F9FA",
+                        "text-main": "#1F2937",
+                        "text-muted": "#4B5563"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 10px -2px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="bg-background-light font-display text-text-main antialiased">
+<header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-background-light/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined">radar</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-text-main">TraceFound</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-text-muted hover:text-primary transition-colors" href="#">Product</a>
+<a class="text-sm font-medium text-text-muted hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-sm font-medium text-text-muted hover:text-primary transition-colors" href="#">Security</a>
+<a class="text-sm font-medium text-text-muted hover:text-primary transition-colors" href="#">Pricing</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:block text-sm font-bold text-text-main hover:text-primary transition-colors">Log In</button>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all">
+                    Get Started
+                </button>
+</div>
+</div>
+</header>
+<main class="flex flex-col items-center">
+<section class="w-full max-w-7xl px-6 lg:px-10 py-16 md:py-24">
+<div class="relative overflow-hidden rounded-xl bg-white border border-gray-200 soft-shadow">
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, #1E3A8A 1px, transparent 0); background-size: 40px 40px;"></div>
+<div class="relative flex flex-col items-center justify-center text-center px-6 py-20 md:py-32 gap-8">
+<div class="flex flex-col gap-4 max-w-3xl">
+<h1 class="text-text-main text-4xl md:text-6xl font-black leading-tight tracking-tight">
+                            Enterprise Asset Recovery with TraceFound
+                        </h1>
+<p class="text-text-muted text-lg md:text-xl font-normal leading-relaxed">
+                            Secure, automated, and lightning-fast asset tracking for modern enterprises. Recover lost value with precision and AI-driven intelligence.
+                        </p>
+</div>
+<div class="flex flex-wrap justify-center gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl text-base font-bold transition-all shadow-lg shadow-primary/20">
+                            Start Free Trial
+                        </button>
+<button class="bg-white hover:bg-gray-50 text-text-main px-8 py-4 rounded-xl text-base font-bold border border-gray-200 transition-all soft-shadow">
+                            Book a Demo
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full max-w-7xl px-6 lg:px-10 py-12">
+<div class="flex flex-col gap-8">
+<h2 class="text-2xl md:text-3xl font-bold tracking-tight text-text-main">How it Works</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-gray-200 bg-white soft-shadow">
+<div class="text-primary size-12 flex items-center justify-center bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-3xl">settings_input_component</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-text-main">Connect</h3>
+<p class="text-text-muted text-sm leading-relaxed">Integrate your existing infrastructure and data systems in under five minutes.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-gray-200 bg-white soft-shadow">
+<div class="text-primary size-12 flex items-center justify-center bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-3xl">query_stats</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-text-main">Analyze</h3>
+<p class="text-text-muted text-sm leading-relaxed">Our proprietary AI scans millions of data points to identify missing or underutilized assets.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-gray-200 bg-white soft-shadow">
+<div class="text-primary size-12 flex items-center justify-center bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-3xl">replay</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-text-main">Recover</h3>
+<p class="text-text-muted text-sm leading-relaxed">Automated recovery workflows handle communications and logistics seamlessly.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full max-w-7xl px-6 lg:px-10 py-20">
+<div class="flex flex-col gap-12">
+<div class="flex flex-col gap-4 max-w-2xl">
+<h2 class="text-3xl md:text-4xl font-black tracking-tight text-text-main">Enterprise-Grade Features</h2>
+<p class="text-text-muted text-lg">Designed for scale, built for security. TraceFound provides the tools you need to manage assets globally across multiple jurisdictions.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-gray-200 bg-white soft-shadow">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-base text-text-main">Real-time Tracking</h3>
+<p class="text-text-muted text-sm">Monitor asset movements instantly across your entire network.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-gray-200 bg-white soft-shadow">
+<span class="material-symbols-outlined text-primary">memory</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-base text-text-main">AI Insights</h3>
+<p class="text-text-muted text-sm">Identify patterns and prevent future losses with predictive analytics.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-gray-200 bg-white soft-shadow">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-base text-text-main">Compliance Ready</h3>
+<p class="text-text-muted text-sm">Fully SOC2 and GDPR compliant for enterprise peace of mind.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-gray-200 bg-white soft-shadow">
+<span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-bold text-base text-text-main">Role-based Access</h3>
+<p class="text-text-muted text-sm">Granular permissions to keep your sensitive data secure.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full max-w-7xl px-6 lg:px-10 py-12">
+<div class="bg-primary/5 rounded-xl p-8 md:p-12 border border-primary/10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex flex-col gap-4 max-w-xl">
+<h2 class="text-2xl md:text-3xl font-bold tracking-tight text-text-main">Trusted by Global Leaders</h2>
+<p class="text-text-muted">Join over 500+ enterprises who trust TraceFound to secure their digital and physical assets. Our infrastructure is designed for high-availability and extreme security.</p>
+</div>
+<div class="flex gap-8 items-center grayscale opacity-60 flex-wrap justify-center">
+<span class="text-2xl font-black text-gray-900">FORBES</span>
+<span class="text-2xl font-black text-gray-900">VISA</span>
+<span class="text-2xl font-black text-gray-900">ACME</span>
+</div>
+</div>
+</section>
+<footer class="w-full max-w-7xl px-6 lg:px-10 py-20">
+<div class="flex flex-col items-center text-center gap-10">
+<div class="flex flex-col gap-4">
+<h2 class="text-3xl md:text-5xl font-black tracking-tight text-text-main">Ready to recover your assets?</h2>
+<p class="text-text-muted text-lg max-w-2xl mx-auto">Start your 14-day free trial today. No credit card required. Cancel anytime.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-4 rounded-xl text-lg font-bold transition-all shadow-xl shadow-primary/20">
+                        Get Started Now
+                    </button>
+<button class="bg-white border border-gray-200 px-10 py-4 rounded-xl text-lg font-bold transition-all hover:bg-gray-50 text-text-main soft-shadow">
+                        Contact Sales
+                    </button>
+</div>
+<div class="mt-12 flex flex-col gap-6 w-full border-t border-gray-200 pt-10">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary rounded-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xs">radar</span>
+</div>
+<span class="font-bold text-sm text-text-main">TraceFound</span>
+</div>
+<div class="flex gap-8">
+<a class="text-xs text-text-muted hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs text-text-muted hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-xs text-text-muted hover:text-primary transition-colors" href="#">Cookies</a>
+</div>
+<p class="text-xs text-text-muted">© 2024 ApexWeWorks75. All rights reserved.</p>
+</div>
+</div>
+</div>
+</footer>
+</main>
+
+</body></html>
