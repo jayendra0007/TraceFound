@@ -14189,3 +14189,48 @@ werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'dashbo
 2026-03-30 01:15:48,995 - werkzeug - INFO - _log:96 - 127.0.0.1 - - [30/Mar/2026 01:15:48] "[33mGET /sw.js HTTP/1.1[0m" 404 -
 2026-03-30 01:16:18,423 - backend.app - INFO - page_not_found:2431 - ⚠️ Page not found: /sw.js
 2026-03-30 01:16:18,425 - werkzeug - INFO - _log:96 - 127.0.0.1 - - [30/Mar/2026 01:16:18] "[33mGET /sw.js HTTP/1.1[0m" 404 -
+2026-08-10 06:45:27,677 - root - INFO - _setup_logging:84 - ============================================================
+2026-08-10 06:45:27,678 - root - INFO - _setup_logging:85 - TraceFound Application Started - Logging Initialized
+2026-08-10 06:45:27,678 - root - INFO - _setup_logging:86 - ============================================================
+2026-08-10 06:45:27,678 - backend.app - INFO - <module>:121 - ✅ Cache system initialized (5-minute TTL)
+2026-08-10 06:45:27,689 - backend.sqlite_wrapper - INFO - _ensure_db_exists:40 - Creating new database at instance/tracefound.db
+2026-08-10 06:45:27,707 - backend.sqlite_wrapper - INFO - _create_tables:349 - ✅ Database tables initialized
+2026-08-10 06:45:27,707 - backend.sqlite_wrapper - INFO - __init__:29 - ✅ Database connection initialized
+2026-08-10 06:45:27,707 - backend.app - INFO - _init_db:133 - ✅ SQLite database initialized successfully
+2026-08-10 06:45:27,728 - backend.app - DEBUG - _get_db:178 - ✅ Database instance retrieved from global scope
+2026-08-10 06:45:27,754 - backend.app - INFO - create_app:2773 - ✅ Database Admin Blueprint registered at /database
+2026-08-10 06:45:36,324 - root - INFO - _setup_logging:84 - ============================================================
+2026-08-10 06:45:36,324 - root - INFO - _setup_logging:85 - TraceFound Application Started - Logging Initialized
+2026-08-10 06:45:36,324 - root - INFO - _setup_logging:86 - ============================================================
+2026-08-10 06:45:36,325 - backend.app - INFO - <module>:121 - ✅ Cache system initialized (5-minute TTL)
+2026-08-10 06:45:36,330 - backend.sqlite_wrapper - INFO - _migrate_schema:69 - ✅ Added column 'users.notification_preferences'
+2026-08-10 06:45:36,330 - backend.sqlite_wrapper - INFO - _migrate_schema:87 - ✅ Password reset tokens table ready
+2026-08-10 06:45:36,330 - backend.sqlite_wrapper - INFO - __init__:29 - ✅ Database connection initialized
+2026-08-10 06:45:36,330 - backend.app - INFO - _init_db:133 - ✅ SQLite database initialized successfully
+2026-08-10 06:45:36,353 - backend.app - DEBUG - _get_db:178 - ✅ Database instance retrieved from global scope
+2026-08-10 06:45:36,376 - backend.app - INFO - create_app:2773 - ✅ Database Admin Blueprint registered at /database
+2026-08-10 06:45:45,223 - root - INFO - _setup_logging:84 - ============================================================
+2026-08-10 06:45:45,223 - root - INFO - _setup_logging:85 - TraceFound Application Started - Logging Initialized
+2026-08-10 06:45:45,223 - root - INFO - _setup_logging:86 - ============================================================
+2026-08-10 06:45:45,223 - backend.app - INFO - <module>:121 - ✅ Cache system initialized (5-minute TTL)
+2026-08-10 06:45:45,226 - backend.sqlite_wrapper - INFO - _migrate_schema:87 - ✅ Password reset tokens table ready
+2026-08-10 06:45:45,227 - backend.sqlite_wrapper - INFO - __init__:29 - ✅ Database connection initialized
+2026-08-10 06:45:45,227 - backend.app - INFO - _init_db:133 - ✅ SQLite database initialized successfully
+2026-08-10 06:45:45,248 - backend.app - DEBUG - _get_db:178 - ✅ Database instance retrieved from global scope
+2026-08-10 06:45:45,271 - backend.app - INFO - create_app:2773 - ✅ Database Admin Blueprint registered at /database
+2026-08-10 06:45:51,990 - root - INFO - _setup_logging:84 - ============================================================
+2026-08-10 06:45:51,990 - root - INFO - _setup_logging:85 - TraceFound Application Started - Logging Initialized
+2026-08-10 06:45:51,990 - root - INFO - _setup_logging:86 - ============================================================
+2026-08-10 06:45:51,990 - backend.app - INFO - <module>:121 - ✅ Cache system initialized (5-minute TTL)
+2026-08-10 06:45:51,994 - backend.sqlite_wrapper - INFO - _migrate_schema:87 - ✅ Password reset tokens table ready
+2026-08-10 06:45:51,994 - backend.sqlite_wrapper - INFO - __init__:29 - ✅ Database connection initialized
+2026-08-10 06:45:51,994 - backend.app - INFO - _init_db:133 - ✅ SQLite database initialized successfully
+2026-08-10 06:45:52,017 - backend.app - DEBUG - _get_db:178 - ✅ Database instance retrieved from global scope
+2026-08-10 06:45:52,040 - backend.app - INFO - create_app:2773 - ✅ Database Admin Blueprint registered at /database
+2026-08-10 06:45:52,042 - werkzeug - INFO - _log:97 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-10 06:45:52,043 - werkzeug - INFO - _log:97 - [33mPress CTRL+C to quit[0m
+2026-08-10 06:46:01,905 - backend.app - INFO - _validate_database_on_startup:2758 - 🔍 Validating database configuration on startup...
+2026-08-10 06:46:01,905 - backend.app - DEBUG - _get_db:170 - ✅ Database instance cached in request context
+2026-08-10 06:46:01,905 - backend.app - INFO - _validate_database_on_startup:2760 - ✅ Database validation successful - SQLiteWrapper instance confirmed
+2026-08-10 06:46:01,915 - werkzeug - INFO - _log:97 - 127.0.0.1 - - [10/Aug/2026 06:46:01] "HEAD / HTTP/1.1" 200 -
